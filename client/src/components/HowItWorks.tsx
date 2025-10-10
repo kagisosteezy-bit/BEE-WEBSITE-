@@ -32,7 +32,7 @@ export default function HowItWorks() {
     <section className="py-24 relative overflow-hidden bg-card/20">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="font-orbitron text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
             How It Works
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -57,7 +57,7 @@ export default function HowItWorks() {
                   <div className="relative mb-6 inline-block">
                     <div className="w-32 h-32 mx-auto rounded-full border-4 border-primary/30 bg-card flex items-center justify-center relative z-10">
                       <div className="text-center">
-                        <div className="font-orbitron text-2xl font-bold text-primary mb-1">
+                        <div className="font-display text-2xl font-bold text-primary mb-1">
                           {step.number}
                         </div>
                         <Icon className="w-8 h-8 text-primary mx-auto" />
@@ -71,7 +71,7 @@ export default function HowItWorks() {
 
                   {/* Content */}
                   <div>
-                    <h3 className="font-orbitron text-xl font-bold text-foreground mb-2">
+                    <h3 className="font-heading text-xl font-bold text-foreground mb-2">
                       {step.title}
                     </h3>
                     <p className="text-muted-foreground text-sm">

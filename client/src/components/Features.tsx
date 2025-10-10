@@ -38,7 +38,7 @@ export default function Features() {
     <section id="features" className="py-24 relative overflow-hidden bg-gradient-to-b from-background to-card/30">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="font-orbitron text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
             Powerful Features
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -80,7 +80,7 @@ export default function Features() {
 
                   {/* Content */}
                   <div>
-                    <h3 className="font-orbitron text-xl font-bold text-foreground mb-2">
+                    <h3 className="font-heading text-xl font-bold text-foreground mb-2">
                       {feature.title}
                     </h3>
                     <p className="text-muted-foreground">

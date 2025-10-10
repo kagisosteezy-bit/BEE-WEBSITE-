@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <h3 className="font-orbitron text-2xl font-bold text-primary mb-4">
+            <h3 className="font-display text-2xl font-bold text-primary mb-4">
               BumbleBee CeeS
             </h3>
             <p className="text-muted-foreground mb-6 max-w-md">
@@ -51,7 +51,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-orbitron font-semibold text-foreground mb-4">Quick Links</h4>
+            <h4 className="font-heading font-semibold text-foreground mb-4">Quick Links</h4>
             <ul className="space-y-2">
               <li>
                 <a href="#features" className="text-muted-foreground hover:text-primary transition-colors">
@@ -78,7 +78,7 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h4 className="font-orbitron font-semibold text-foreground mb-4">Stay Updated</h4>
+            <h4 className="font-heading font-semibold text-foreground mb-4">Stay Updated</h4>
             <p className="text-muted-foreground text-sm mb-4">
               Get the latest updates and trading tips
             </p>

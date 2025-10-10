@@ -50,7 +50,7 @@ export default function Pricing() {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="font-orbitron text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
             Pricing Plans
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -88,14 +88,14 @@ export default function Pricing() {
 
                   {/* Plan Name */}
                   <div>
-                    <h3 className="font-orbitron text-2xl font-bold text-foreground mb-2">
+                    <h3 className="font-heading text-2xl font-bold text-foreground mb-2">
                       {plan.name}
                     </h3>
                   </div>
 
                   {/* Price */}
                   <div className="flex items-baseline gap-2">
-                    <span className="font-orbitron text-5xl font-bold text-primary">
+                    <span className="font-display text-5xl font-bold text-primary">
                       {plan.price}
                     </span>
                     <span className="text-muted-foreground text-lg">

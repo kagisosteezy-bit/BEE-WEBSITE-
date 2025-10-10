@@ -55,7 +55,7 @@ export default function Stats() {
               className="text-center p-6 rounded-lg border border-primary/20 bg-card/30 hover-elevate"
               data-testid={`stat-${index}`}
             >
-              <div className="font-orbitron text-4xl md:text-5xl font-bold text-primary mb-2">
+              <div className="font-display text-4xl md:text-5xl font-bold text-primary mb-2">
                 {counts[index].toLocaleString()}{stat.suffix}
               </div>
               <div className="text-muted-foreground font-medium">
