@@ -1,6 +1,5 @@
 import Hero from "@/components/Hero";
 import ProductShowcase from "@/components/ProductShowcase";
-import Pricing from "@/components/Pricing";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import Stats from "@/components/Stats";
@@ -15,7 +14,6 @@ export default function Home() {
       <Features />
       <HowItWorks />
       <Stats />
-      <Pricing />
       <Testimonials />
       <Footer />
     </div>

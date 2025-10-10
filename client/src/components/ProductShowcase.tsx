@@ -1,5 +1,7 @@
 import { Card } from "@/components/ui/card";
-import { Smartphone, Laptop, CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Smartphone, Laptop, CheckCircle2, Layers } from "lucide-react";
 
 export default function ProductShowcase() {
   const products = [
@@ -29,8 +31,36 @@ export default function ProductShowcase() {
     }
   ];
 
+  const pricingOptions = [
+    {
+      icon: Smartphone,
+      title: "MOBILE BOT",
+      price: "$99",
+      period: "/month",
+      popular: false
+    },
+    {
+      icon: Layers,
+      title: "ALL IN ONE",
+      price: "$249",
+      period: "/month",
+      popular: true
+    },
+    {
+      icon: Laptop,
+      title: "LAPTOP BOT",
+      price: "$199",
+      period: "/month",
+      popular: false
+    }
+  ];
+
+  const handleGetStarted = (plan: string) => {
+    console.log(`Get started with ${plan}`);
+  };
+
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section id="pricing" className="py-24 relative overflow-hidden">
       {/* Background Grid */}
       <div className="absolute inset-0 opacity-5">
         <div 
@@ -52,7 +82,7 @@ export default function ProductShowcase() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto mb-16">
           {products.map((product, index) => {
             const Icon = product.icon;
             return (
@@ -89,6 +119,69 @@ export default function ProductShowcase() {
                   </ul>
                 </div>
               </Card>
+            );
+          })}
+        </div>
+
+        {/* Pricing Options */}
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {pricingOptions.map((option, index) => {
+            const Icon = option.icon;
+            return (
+              <div
+                key={index}
+                className="relative"
+                data-testid={`pricing-option-${index}`}
+              >
+                {option.popular && (
+                  <Badge 
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 animate-pulse-glow z-10"
+                    data-testid="badge-most-popular"
+                  >
+                    Most Popular
+                  </Badge>
+                )}
+                
+                <Card 
+                  className={`p-6 text-center border-2 transition-all duration-300 hover-elevate ${
+                    option.popular 
+                      ? 'border-primary shadow-[0_0_30px_rgba(234,179,8,0.2)]' 
+                      : 'border-card-border'
+                  }`}
+                >
+                  <div className="space-y-4">
+                    {/* Icon */}
+                    <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center mx-auto">
+                      <Icon className="w-6 h-6 text-primary" />
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-heading text-xl font-bold text-foreground">
+                      {option.title}
+                    </h3>
+
+                    {/* Price */}
+                    <div className="flex items-baseline justify-center gap-1">
+                      <span className="font-display text-4xl font-bold text-primary">
+                        {option.price}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {option.period}
+                      </span>
+                    </div>
+
+                    {/* Get Started Button */}
+                    <Button 
+                      className="w-full font-semibold"
+                      variant={option.popular ? "default" : "outline"}
+                      onClick={() => handleGetStarted(option.title)}
+                      data-testid={`button-get-started-${option.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      Get Started
+                    </Button>
+                  </div>
+                </Card>
+              </div>
             );
           })}
         </div>
