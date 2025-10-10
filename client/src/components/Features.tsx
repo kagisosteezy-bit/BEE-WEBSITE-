@@ -35,7 +35,13 @@ export default function Features() {
   ];
 
   return (
-    <section id="features" className="py-24 relative overflow-hidden bg-gradient-to-b from-background to-card/30">
+    <section id="features" className="py-24 relative overflow-hidden bg-background">
+      {/* Diagonal Split Background */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent" 
+             style={{ clipPath: 'polygon(0 0, 100% 0, 100% 50%, 0 100%)' }} />
+      </div>
+
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
@@ -46,47 +52,38 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <div 
                 key={index}
-                className="group p-6 rounded-lg border border-primary/20 bg-card/50 hover-elevate transition-all duration-300"
+                className="group relative"
                 data-testid={`feature-${index}`}
-                style={{ 
-                  boxShadow: '0 0 0 rgba(234, 179, 8, 0.1)',
-                  transition: 'all 0.3s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = '0 0 25px rgba(234, 179, 8, 0.2)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = '0 0 0 rgba(234, 179, 8, 0.1)';
-                }}
               >
-                <div className="space-y-4">
-                  {/* Icon with Hexagon */}
-                  <div className="relative w-16 h-16">
-                    <div 
-                      className="absolute inset-0 bg-primary/10 border-2 border-primary/30 flex items-center justify-center transition-all duration-300 group-hover:border-primary/60"
-                      style={{
-                        clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)'
-                      }}
-                    >
+                {/* Glowing Border Effect */}
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-yellow-500/50 rounded-lg opacity-0 group-hover:opacity-100 blur transition duration-300" />
+                
+                <div className="relative p-8 rounded-lg bg-card border border-primary/20 hover-elevate transition-all duration-300">
+                  <div className="flex items-start gap-4">
+                    {/* Icon Circle */}
+                    <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-7 h-7 text-primary" />
                     </div>
-                  </div>
 
-                  {/* Content */}
-                  <div>
-                    <h3 className="font-heading text-xl font-bold text-foreground mb-2">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground">
-                      {feature.description}
-                    </p>
+                    {/* Content */}
+                    <div className="flex-1">
+                      <h3 className="font-heading text-xl font-bold text-foreground mb-2">
+                        {feature.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </div>
                   </div>
+                  
+                  {/* Accent Line */}
+                  <div className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-primary to-transparent w-0 group-hover:w-full transition-all duration-500" />
                 </div>
               </div>
             );

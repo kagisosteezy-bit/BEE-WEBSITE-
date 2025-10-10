@@ -49,15 +49,6 @@ export default function Pricing() {
       <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent" />
       
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
-            Pricing Plans
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Choose the perfect plan for your trading needs
-          </p>
-        </div>
-
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {plans.map((plan, index) => {
             const Icon = plan.icon;

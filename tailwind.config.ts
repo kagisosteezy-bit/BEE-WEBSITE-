@@ -89,6 +89,7 @@ export default {
         display: ["Exo 2", "sans-serif"],
         heading: ["Rajdhani", "sans-serif"],
         grotesk: ["Space Grotesk", "sans-serif"],
+        aggressive: ["Black Ops One", "cursive"],
       },
       keyframes: {
         "accordion-down": {

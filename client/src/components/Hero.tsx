@@ -15,7 +15,7 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/95 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/50" />
       </div>
 
       {/* Geometric Pattern Overlay */}
@@ -62,7 +62,7 @@ export default function Hero() {
           </div>
 
           {/* Main Heading */}
-          <h1 className="font-display font-black text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-none mb-6">
+          <h1 className="font-aggressive text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-none mb-6 tracking-wider">
             <span className="block text-foreground mb-2">BUMBLEBEE</span>
             <span className="block bg-gradient-to-r from-yellow-300 via-primary to-yellow-400 bg-clip-text text-transparent">
               CeeS
