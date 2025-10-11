@@ -1,4 +1,4 @@
-import { ShoppingCart, Package, Users } from "lucide-react";
+import { ShoppingCart, Package, Settings, Users, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function HowItWorks() {
@@ -21,9 +21,23 @@ export default function HowItWorks() {
     },
     {
       number: "03",
+      icon: Settings,
+      title: "Bot Installation",
+      description: "You Will Get A Free Bot Installation Assistance From Our Team",
+      hasButton: false
+    },
+    {
+      number: "04",
       icon: Users,
       title: "Bot Community",
       description: "You Will Be Added Successfully In Group Community Where Members Share Ideas,Results And Many More",
+      hasButton: false
+    },
+    {
+      number: "05",
+      icon: TrendingUp,
+      title: "Profits",
+      description: "Watch Your Portfolio Grow With Automated Trading Excellence. Experience Consistent Returns And Achieve Your Financial Goals Through AI-Powered Trading Growth",
       hasButton: false
     }
   ];
@@ -36,12 +50,12 @@ export default function HowItWorks() {
             How It Works
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Get started in minutes with our simple 3-step process
+            Get started in minutes with our simple 5-step process
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8 relative">
             {/* Connection Line */}
             <div className="hidden lg:block absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-primary/20 via-primary to-primary/20" style={{ top: '4rem' }} />
 
