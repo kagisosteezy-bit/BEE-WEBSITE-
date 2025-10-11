@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { SiTelegram, SiX, SiDiscord } from "react-icons/si";
+import { SiTelegram } from "react-icons/si";
 
 export default function Footer() {
 
@@ -20,25 +20,9 @@ export default function Footer() {
                 size="icon" 
                 variant="outline"
                 data-testid="button-social-telegram"
-                onClick={() => console.log('Telegram clicked')}
+                onClick={() => window.open('https://t.me/MASSrsik8xur9AM', '_blank')}
               >
                 <SiTelegram className="w-5 h-5" />
-              </Button>
-              <Button 
-                size="icon" 
-                variant="outline"
-                data-testid="button-social-x"
-                onClick={() => console.log('X clicked')}
-              >
-                <SiX className="w-5 h-5" />
-              </Button>
-              <Button 
-                size="icon" 
-                variant="outline"
-                data-testid="button-social-discord"
-                onClick={() => console.log('Discord clicked')}
-              >
-                <SiDiscord className="w-5 h-5" />
               </Button>
             </div>
           </div>
@@ -58,13 +42,13 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                  Documentation
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                  Support
+                <a 
+                  href="https://wa.me/27792620133" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Support & Contact
                 </a>
               </li>
             </ul>

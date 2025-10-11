@@ -1,4 +1,5 @@
 import { Cpu, Shield, Zap, TrendingUp, Clock, Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Features() {
   const features = [
@@ -79,6 +80,16 @@ export default function Features() {
                       <p className="text-muted-foreground text-sm leading-relaxed">
                         {feature.description}
                       </p>
+                      {feature.title === "Proven Results & Accuracy" && (
+                        <Button 
+                          size="sm"
+                          className="mt-3"
+                          onClick={() => window.open('https://t.me/MASSrsik8xur9AM', '_blank')}
+                          data-testid="button-watch-results"
+                        >
+                          Click Here
+                        </Button>
+                      )}
                     </div>
                   </div>
                   

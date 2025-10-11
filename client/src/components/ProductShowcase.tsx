@@ -122,39 +122,15 @@ export default function ProductShowcase() {
                     Lightning-fast execution, real-time analytics, and intelligent automation - all in the palm of your hand.
                   </p>
 
-                  <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <div className="pt-4">
                     <Button 
                       size="lg" 
-                      className="font-bold text-lg group"
+                      className="font-bold text-lg group w-full sm:w-auto"
                       data-testid="button-preorder-mobile"
                     >
                       Click Here To PRE-ORDER
                       <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                     </Button>
-                    <Button 
-                      size="lg" 
-                      variant="outline" 
-                      className="font-semibold text-lg"
-                      data-testid="button-learn-more-mobile"
-                    >
-                      Learn More
-                    </Button>
-                  </div>
-
-                  {/* Quick Stats */}
-                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-primary/20">
-                    <div>
-                      <div className="font-display text-2xl font-bold text-primary">500+</div>
-                      <div className="text-sm text-muted-foreground">Pre-Orders</div>
-                    </div>
-                    <div>
-                      <div className="font-display text-2xl font-bold text-primary">24/7</div>
-                      <div className="text-sm text-muted-foreground">Trading</div>
-                    </div>
-                    <div>
-                      <div className="font-display text-2xl font-bold text-primary">AI</div>
-                      <div className="text-sm text-muted-foreground">Powered</div>
-                    </div>
                   </div>
                 </div>
               </div>
