@@ -1,54 +1,66 @@
 import { Card } from "@/components/ui/card";
+import image1 from "@assets/WhatsApp Image 2025-10-11 at 14.24.34_bd17e5ac_1760185911124.jpg";
+import image2 from "@assets/WhatsApp Image 2025-10-11 at 14.24.35_b0465ea7_1760185911123.jpg";
+import image3 from "@assets/WhatsApp Image 2025-10-11 at 14.24.33_5a7fed31_1760185911129.jpg";
+import image4 from "@assets/WhatsApp Image 2025-10-11 at 14.24.31_64c8b504_1760185911133.jpg";
+import image5 from "@assets/WhatsApp Image 2025-10-11 at 14.24.35_a1b85c88_1760185911122.jpg";
+import image6 from "@assets/WhatsApp Image 2025-10-11 at 14.24.31_5cae8b1f_1760185911135.jpg";
+import image7 from "@assets/WhatsApp Image 2025-10-11 at 14.24.32_60fbd527_1760185911124.jpg";
+import image8 from "@assets/WhatsApp Image 2025-10-11 at 14.24.32_88e6e531_1760185911126.jpg";
+import image9 from "@assets/WhatsApp Image 2025-10-11 at 14.24.34_cb916785_1760185911122.jpg";
+import image10 from "@assets/WhatsApp Image 2025-10-11 at 14.24.33_199e2806_1760185911130.jpg";
+import image11 from "@assets/WhatsApp Image 2025-10-11 at 14.24.31_33632c9e_1760185911134.jpg";
+import image12 from "@assets/WhatsApp Image 2025-10-11 at 14.24.32_38b5863c_1760185911134.jpg";
 
 export default function Testimonials() {
   // Real WhatsApp screenshots from actual BumbleBee CeeS traders
   const traderResults = [
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.34_bd17e5ac_1760185911124.jpg",
+      image: image1,
       caption: "This BOT is too much 🔥🔥🙏"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.35_b0465ea7_1760185911123.jpg",
+      image: image2,
       caption: "Gold 🔥🙌 - The bot is too much"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.33_5a7fed31_1760185911129.jpg",
+      image: image3,
       caption: "Matthew 18:20 with BumbleBee 🐝"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.31_64c8b504_1760185911133.jpg",
+      image: image4,
       caption: "Bee 🐝 strikes again 😢"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.35_a1b85c88_1760185911122.jpg",
+      image: image5,
       caption: "Trading Results & Withdrawals"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.31_5cae8b1f_1760185911135.jpg",
+      image: image6,
       caption: "Life after using Bumble Bee 🤑🤣🤣🔥"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.32_60fbd527_1760185911124.jpg",
+      image: image7,
       caption: "Payment Notifications"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.32_88e6e531_1760185911126.jpg",
+      image: image8,
       caption: "Trading Performance"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.34_cb916785_1760185911122.jpg",
+      image: image9,
       caption: "New version 🔥 - Live Trading"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.33_199e2806_1760185911130.jpg",
+      image: image10,
       caption: "Bumblebee cees 🔥 it on fire bafe2"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.31_33632c9e_1760185911134.jpg",
+      image: image11,
       caption: "Let's Bumblebee the Market 🙏🔥"
     },
     {
-      image: "/attached_assets/WhatsApp Image 2025-10-11 at 14.24.32_38b5863c_1760185911134.jpg",
+      image: image12,
       caption: "Withdrawal Success"
     }
   ];
