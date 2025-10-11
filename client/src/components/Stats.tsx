@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 
 export default function Stats() {
   const stats = [
-    { value: 50000, suffix: "+", label: "Active Users" },
-    { value: 98, suffix: "%", label: "Success Rate" },
     { value: 24, suffix: "/7", label: "Trading Hours" },
     { value: 150, suffix: "M+", label: "Trades Executed" }
   ];
@@ -48,7 +46,7 @@ export default function Stats() {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 gap-8 max-w-4xl mx-auto">
           {stats.map((stat, index) => (
             <div 
               key={index}

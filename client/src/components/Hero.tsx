@@ -102,18 +102,10 @@ export default function Hero() {
           </div>
 
           {/* Stats Preview */}
-          <div className="grid grid-cols-3 gap-6 max-w-2xl">
+          <div className="grid grid-cols-1 gap-6 max-w-xs">
             <div className="text-center">
-              <div className="font-display text-3xl font-bold text-primary mb-1">98%</div>
-              <div className="text-sm text-muted-foreground">Success Rate</div>
-            </div>
-            <div className="text-center border-x border-primary/20">
               <div className="font-display text-3xl font-bold text-primary mb-1">24/7</div>
               <div className="text-sm text-muted-foreground">Trading</div>
-            </div>
-            <div className="text-center">
-              <div className="font-display text-3xl font-bold text-primary mb-1">50K+</div>
-              <div className="text-sm text-muted-foreground">Users</div>
             </div>
           </div>
         </div>

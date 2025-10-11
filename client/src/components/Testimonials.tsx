@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import image1 from "@assets/WhatsApp Image 2025-10-11 at 14.24.34_bd17e5ac_1760185911124.jpg";
 import image2 from "@assets/WhatsApp Image 2025-10-11 at 14.24.35_b0465ea7_1760185911123.jpg";
 import image3 from "@assets/WhatsApp Image 2025-10-11 at 14.24.33_5a7fed31_1760185911129.jpg";
@@ -66,7 +67,7 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-24 relative overflow-hidden bg-card/20">
+    <section id="testimonials" className="py-24 relative overflow-hidden bg-card/20">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
@@ -103,9 +104,19 @@ export default function Testimonials() {
 
         {/* Call to Action */}
         <div className="text-center mt-12">
-          <p className="text-muted-foreground text-lg">
+          <h3 className="font-display text-3xl font-bold text-primary mb-4">
+            More Like This?
+          </h3>
+          <p className="text-muted-foreground text-lg mb-6">
             Join our community of successful traders today
           </p>
+          <Button 
+            className="px-8"
+            data-testid="button-join-community"
+            onClick={() => window.open('https://t.me/MASSrsik8xur9AM', '_blank')}
+          >
+            Click Here
+          </Button>
         </div>
       </div>
 

@@ -80,12 +80,13 @@ export default function Features() {
                         <Button 
                           size="sm"
                           className="mt-3"
-                          onClick={() => window.open(
-                            feature.title === "Proven Results & Accuracy" 
-                              ? 'https://t.me/MASSrsik8xur9AM' 
-                              : 'https://www.instagram.com/bumblebee_cee_s?igsh=MTZwamdoaHc4cnY2ZQ==', 
-                            '_blank'
-                          )}
+                          onClick={() => {
+                            if (feature.title === "Proven Results & Accuracy") {
+                              document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' });
+                            } else {
+                              window.open('https://www.instagram.com/bumblebee_cee_s?igsh=MTZwamdoaHc4cnY2ZQ==', '_blank');
+                            }
+                          }}
                           data-testid={`button-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}
                         >
                           Click Here
