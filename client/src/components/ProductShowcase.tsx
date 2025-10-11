@@ -82,6 +82,105 @@ export default function ProductShowcase() {
           </p>
         </div>
 
+        {/* Mobile Bot Pre-Order Section */}
+        <div className="mb-20 relative" data-testid="section-mobile-preorder">
+          <div className="relative max-w-4xl mx-auto">
+            {/* Glowing Background */}
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-yellow-500/30 to-primary/20 blur-3xl animate-pulse" />
+            
+            <Card className="relative overflow-hidden border-2 border-primary/50 bg-card/80 backdrop-blur-sm">
+              {/* Animated Scanline Effect */}
+              <div className="absolute inset-0 opacity-20">
+                <div 
+                  className="absolute w-full h-32 bg-gradient-to-b from-transparent via-primary/50 to-transparent animate-scan"
+                  style={{
+                    animation: 'scan 3s linear infinite'
+                  }}
+                />
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+                {/* Left: Mobile Device Visual */}
+                <div className="relative flex justify-center" data-testid="container-mobile-device">
+                  {/* Orbiting Rings */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-64 h-64 rounded-full border-2 border-primary/30 animate-spin-slow" />
+                    <div className="absolute w-52 h-52 rounded-full border-2 border-yellow-500/20 animate-spin-reverse" />
+                  </div>
+
+                  {/* Mobile Device Icon with Glow */}
+                  <div className="relative z-10">
+                    <div className="absolute inset-0 bg-primary/30 blur-2xl animate-pulse" />
+                    <div className="relative bg-gradient-to-br from-primary/20 to-yellow-500/20 p-8 rounded-3xl border-2 border-primary/40">
+                      <Smartphone className="w-32 h-32 text-primary animate-float" />
+                    </div>
+                  </div>
+
+                  {/* Floating Particles */}
+                  <div className="absolute top-0 left-0 w-2 h-2 bg-primary rounded-full animate-float-particle" />
+                  <div className="absolute top-1/4 right-0 w-3 h-3 bg-yellow-500 rounded-full animate-float-particle-delayed" />
+                  <div className="absolute bottom-1/4 left-1/4 w-2 h-2 bg-primary rounded-full animate-float-particle-slow" />
+                </div>
+
+                {/* Right: Pre-Order Content */}
+                <div className="space-y-6 text-center md:text-left">
+                  <Badge className="inline-flex animate-pulse-glow text-base px-4 py-1" data-testid="badge-pre-order">
+                    PRE-ORDER NOW
+                  </Badge>
+
+                  <h3 className="font-aggressive text-4xl md:text-5xl text-primary leading-tight tracking-wider">
+                    MOBILE BOT
+                  </h3>
+
+                  <p className="text-xl text-foreground/90 font-heading">
+                    Trade Anywhere, Anytime
+                  </p>
+
+                  <p className="text-muted-foreground text-lg leading-relaxed">
+                    Experience the future of mobile trading with our revolutionary AI-powered bot. 
+                    Lightning-fast execution, real-time analytics, and intelligent automation - all in the palm of your hand.
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                    <Button 
+                      size="lg" 
+                      className="font-bold text-lg group"
+                      data-testid="button-preorder-mobile"
+                    >
+                      Reserve Your Spot
+                      <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+                    </Button>
+                    <Button 
+                      size="lg" 
+                      variant="outline" 
+                      className="font-semibold text-lg"
+                      data-testid="button-learn-more-mobile"
+                    >
+                      Learn More
+                    </Button>
+                  </div>
+
+                  {/* Quick Stats */}
+                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-primary/20">
+                    <div>
+                      <div className="font-display text-2xl font-bold text-primary">500+</div>
+                      <div className="text-sm text-muted-foreground">Pre-Orders</div>
+                    </div>
+                    <div>
+                      <div className="font-display text-2xl font-bold text-primary">24/7</div>
+                      <div className="text-sm text-muted-foreground">Trading</div>
+                    </div>
+                    <div>
+                      <div className="font-display text-2xl font-bold text-primary">AI</div>
+                      <div className="text-sm text-muted-foreground">Powered</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+
         <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto mb-16">
           {products.map((product, index) => {
             const Icon = product.icon;
