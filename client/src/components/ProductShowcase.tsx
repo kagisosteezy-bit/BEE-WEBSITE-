@@ -168,7 +168,7 @@ export default function ProductShowcase() {
             return (
               <Card 
                 key={index}
-                className={`p-8 border-l-4 border-l-primary bg-card transition-all duration-300 relative ${
+                className={`p-8 border-l-4 border-l-primary bg-card transition-all duration-300 relative overflow-visible ${
                   product.comingSoon ? 'opacity-40 pointer-events-none' : 'hover-elevate'
                 }`}
                 data-testid={`card-product-${index}`}
@@ -176,10 +176,10 @@ export default function ProductShowcase() {
               >
                 {product.comingSoon && (
                   <Badge 
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 animate-pulse-glow"
+                    className="absolute top-8 -right-8 z-10 animate-pulse-glow font-aggressive text-lg px-6 py-2 tracking-wider rotate-45 origin-center"
                     data-testid="badge-coming-soon"
                   >
-                    Coming Soon
+                    COMING SOON
                   </Badge>
                 )}
                 <div className="space-y-6">
