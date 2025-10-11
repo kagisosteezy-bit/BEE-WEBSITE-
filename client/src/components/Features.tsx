@@ -24,6 +24,12 @@ export default function Features() {
       description: "Watch Client Results, Consistent performance with transparent tracking and reporting"
     },
     {
+      icon: TrendingUp,
+      title: "Proven Bot Execution",
+      description: "Watch how Our Tradingbot Plug and play, Watch how it execute trades. Experience seamless automation with real-time trade execution and precision-driven performance that delivers consistent results.",
+      link: "https://www.instagram.com/bumblebee_cee_s?igsh=MTZwamdoaHc4cnY2ZQ=="
+    },
+    {
       icon: Clock,
       title: "24/7 Operation",
       description: "Never miss an opportunity with round-the-clock automated trading"
@@ -80,12 +86,17 @@ export default function Features() {
                       <p className="text-muted-foreground text-sm leading-relaxed">
                         {feature.description}
                       </p>
-                      {feature.title === "Proven Results & Accuracy" && (
+                      {(feature.title === "Proven Results & Accuracy" || feature.title === "Proven Bot Execution") && (
                         <Button 
                           size="sm"
                           className="mt-3"
-                          onClick={() => window.open('https://t.me/MASSrsik8xur9AM', '_blank')}
-                          data-testid="button-watch-results"
+                          onClick={() => window.open(
+                            feature.title === "Proven Results & Accuracy" 
+                              ? 'https://t.me/MASSrsik8xur9AM' 
+                              : 'https://www.instagram.com/bumblebee_cee_s?igsh=MTZwamdoaHc4cnY2ZQ==', 
+                            '_blank'
+                          )}
+                          data-testid={`button-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}
                         >
                           Click Here
                         </Button>
