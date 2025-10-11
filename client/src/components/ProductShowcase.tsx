@@ -128,7 +128,7 @@ export default function ProductShowcase() {
                       className="font-bold text-lg group"
                       data-testid="button-preorder-mobile"
                     >
-                      Reserve Your Spot
+                      Click Here To PRE-ORDER
                       <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                     </Button>
                     <Button 
@@ -240,7 +240,7 @@ export default function ProductShowcase() {
 
               {/* Title */}
               <h3 className="font-aggressive text-3xl text-primary tracking-wider">
-                ALL IN ONE
+                2 IN ONE
               </h3>
 
               {/* Price */}

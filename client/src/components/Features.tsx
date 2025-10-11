@@ -19,8 +19,8 @@ export default function Features() {
     },
     {
       icon: TrendingUp,
-      title: "Proven Results",
-      description: "Consistent performance with transparent tracking and reporting"
+      title: "Proven Results & Accuracy",
+      description: "Watch Client Results, Consistent performance with transparent tracking and reporting"
     },
     {
       icon: Clock,

@@ -1,13 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { SiTelegram, SiX, SiDiscord } from "react-icons/si";
-import { Mail } from "lucide-react";
 
 export default function Footer() {
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Newsletter subscription triggered');
-  };
 
   return (
     <footer className="relative overflow-hidden bg-card/30 border-t border-primary/20">
@@ -76,28 +70,20 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter */}
+          {/* Join Telegram */}
           <div>
             <h4 className="font-heading font-semibold text-foreground mb-4">Stay Updated</h4>
             <p className="text-muted-foreground text-sm mb-4">
               Get the latest updates and trading tips
             </p>
-            <form onSubmit={handleSubscribe} className="space-y-2">
-              <Input 
-                type="email" 
-                placeholder="Enter your email"
-                className="bg-background/50"
-                data-testid="input-newsletter-email"
-              />
-              <Button 
-                type="submit" 
-                className="w-full"
-                data-testid="button-subscribe"
-              >
-                <Mail className="w-4 h-4 mr-2" />
-                Subscribe
-              </Button>
-            </form>
+            <Button 
+              className="w-full"
+              data-testid="button-join-telegram"
+              onClick={() => window.open('https://t.me/MASSrsik8xur9AM', '_blank')}
+            >
+              <SiTelegram className="w-4 h-4 mr-2" />
+              Click Here
+            </Button>
           </div>
         </div>
 
