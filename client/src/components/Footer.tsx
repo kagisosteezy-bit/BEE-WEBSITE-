@@ -80,9 +80,6 @@ export default function Footer() {
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
               Terms of Service
             </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              Contact
-            </a>
           </div>
         </div>
       </div>

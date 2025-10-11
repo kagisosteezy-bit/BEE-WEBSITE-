@@ -9,11 +9,6 @@ export default function Features() {
       description: "Advanced machine learning algorithms analyze market trends in real-time"
     },
     {
-      icon: Shield,
-      title: "Secure Trading",
-      description: "Bank-level encryption and secure API integration for your safety"
-    },
-    {
       icon: Zap,
       title: "Lightning Fast",
       description: "Execute trades in milliseconds with our optimized infrastructure"
@@ -33,11 +28,6 @@ export default function Features() {
       icon: Clock,
       title: "24/7 Operation",
       description: "Never miss an opportunity with round-the-clock automated trading"
-    },
-    {
-      icon: Globe,
-      title: "Multi-Exchange",
-      description: "Connect to multiple exchanges and trade across global markets"
     }
   ];
 

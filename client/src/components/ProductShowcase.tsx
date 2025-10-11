@@ -10,7 +10,7 @@ export default function ProductShowcase() {
       title: "Mobile Bot",
       priceLocal: "5700 ZAR",
       priceInternational: "$350",
-      period: "/month",
+      period: "ONCE-OFF",
       description: "Trade on-the-go with our powerful mobile trading bot",
       features: [
         "Real-time market analysis",
@@ -25,7 +25,7 @@ export default function ProductShowcase() {
       title: "Laptop Bot",
       priceLocal: "2500 ZAR",
       priceInternational: "$180",
-      period: "/month",
+      period: "ONCE-OFF",
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "Advanced charting tools",
@@ -130,16 +130,19 @@ export default function ProductShowcase() {
                       <span className="text-muted-foreground">Local Price:</span>
                       <div className="flex items-baseline gap-1">
                         <span className="font-display text-2xl font-bold text-primary">3500 ZAR</span>
-                        <span className="text-muted-foreground text-sm">/month</span>
+                        <span className="text-primary text-sm font-semibold">ONCE-OFF</span>
                       </div>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-muted-foreground">International:</span>
                       <div className="flex items-baseline gap-1">
                         <span className="font-display text-2xl font-bold text-primary">$250</span>
-                        <span className="text-muted-foreground text-sm">/month</span>
+                        <span className="text-primary text-sm font-semibold">ONCE-OFF</span>
                       </div>
                     </div>
+                    <p className="text-xs text-primary/80 font-semibold text-center pt-2 uppercase tracking-wide">
+                      ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
+                    </p>
                   </div>
 
                   <div className="pt-4">
@@ -196,14 +199,14 @@ export default function ProductShowcase() {
 
                   {/* Price & Get Started */}
                   <div className="pt-4 border-t border-primary/20">
-                    <div className="space-y-2 mb-4">
+                    <div className="space-y-2 mb-3">
                       <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">Local Price:</span>
                         <div className="flex items-baseline gap-1">
                           <span className="font-display text-2xl font-bold text-primary">
                             {product.priceLocal}
                           </span>
-                          <span className="text-muted-foreground text-sm">
+                          <span className="text-primary text-sm font-semibold">
                             {product.period}
                           </span>
                         </div>
@@ -214,12 +217,15 @@ export default function ProductShowcase() {
                           <span className="font-display text-2xl font-bold text-primary">
                             {product.priceInternational}
                           </span>
-                          <span className="text-muted-foreground text-sm">
+                          <span className="text-primary text-sm font-semibold">
                             {product.period}
                           </span>
                         </div>
                       </div>
                     </div>
+                    <p className="text-xs text-primary/80 font-semibold text-center mb-3 uppercase tracking-wide">
+                      ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
+                    </p>
                     <Button 
                       className="w-full font-semibold"
                       onClick={() => handleGetStarted(product.title)}
@@ -263,8 +269,8 @@ export default function ProductShowcase() {
                     <span className="font-display text-4xl font-bold text-primary">
                       8200 ZAR
                     </span>
-                    <span className="text-muted-foreground">
-                      /month
+                    <span className="text-primary font-semibold">
+                      ONCE-OFF
                     </span>
                   </div>
                 </div>
@@ -274,12 +280,16 @@ export default function ProductShowcase() {
                     <span className="font-display text-4xl font-bold text-primary">
                       $530
                     </span>
-                    <span className="text-muted-foreground">
-                      /month
+                    <span className="text-primary font-semibold">
+                      ONCE-OFF
                     </span>
                   </div>
                 </div>
               </div>
+
+              <p className="text-xs text-primary/80 font-semibold text-center uppercase tracking-wide">
+                ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
+              </p>
 
               <p className="text-muted-foreground">
                 Get both Mobile Bot and Laptop Bot in one powerful package

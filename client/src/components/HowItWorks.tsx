@@ -1,30 +1,30 @@
-import { UserPlus, Settings, Rocket, TrendingUp } from "lucide-react";
+import { ShoppingCart, Package, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function HowItWorks() {
   const steps = [
     {
       number: "01",
-      icon: UserPlus,
-      title: "Sign Up",
-      description: "Create your account and connect your exchange API keys securely"
+      icon: ShoppingCart,
+      title: "Purchase",
+      description: "Choose Your Option Above Then Purchase",
+      hasButton: false
     },
     {
       number: "02",
-      icon: Settings,
-      title: "Configure",
-      description: "Set your trading preferences, risk levels, and strategy parameters"
+      icon: Package,
+      title: "Package",
+      description: "Click Button Below To Receive Your Package, The Package Has Everything You Need To Know About BumbleBee CeeS TradingBot, Also Bring Your Proof Of Payment To Receive Your Powerful Package",
+      hasButton: true,
+      buttonText: "Receive Package",
+      buttonLink: "https://wa.me/27792620133"
     },
     {
       number: "03",
-      icon: Rocket,
-      title: "Activate",
-      description: "Launch your bot and let AI take over the trading operations"
-    },
-    {
-      number: "04",
-      icon: TrendingUp,
-      title: "Profit",
-      description: "Watch your portfolio grow with automated, intelligent trading"
+      icon: Users,
+      title: "Bot Community",
+      description: "You Will Be Added Successfully In Group Community Where Members Share Ideas,Results And Many More",
+      hasButton: false
     }
   ];
 
@@ -36,12 +36,12 @@ export default function HowItWorks() {
             How It Works
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Get started in minutes with our simple 4-step process
+            Get started in minutes with our simple 3-step process
           </p>
         </div>
 
         <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+          <div className="grid md:grid-cols-3 gap-8 relative">
             {/* Connection Line */}
             <div className="hidden lg:block absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-primary/20 via-primary to-primary/20" style={{ top: '4rem' }} />
 
@@ -77,6 +77,16 @@ export default function HowItWorks() {
                     <p className="text-muted-foreground text-sm">
                       {step.description}
                     </p>
+                    {step.hasButton && (
+                      <Button 
+                        size="sm"
+                        className="mt-4"
+                        onClick={() => window.open(step.buttonLink, '_blank')}
+                        data-testid="button-receive-package"
+                      >
+                        {step.buttonText}
+                      </Button>
+                    )}
                   </div>
                 </div>
               );
