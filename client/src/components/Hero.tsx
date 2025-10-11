@@ -87,7 +87,7 @@ export default function Hero() {
               onClick={() => scrollToSection('pricing')}
               data-testid="button-get-started"
             >
-              Start Trading Now
+              Start Now
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button 
