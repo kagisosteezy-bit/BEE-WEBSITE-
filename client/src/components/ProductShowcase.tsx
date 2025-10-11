@@ -1,12 +1,12 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Sparkles, Laptop, CheckCircle2, Layers } from "lucide-react";
+import { Smartphone, Laptop, CheckCircle2, Layers } from "lucide-react";
 
 export default function ProductShowcase() {
   const products = [
     {
-      icon: Sparkles,
+      icon: Smartphone,
       title: "Mobile Bot",
       priceLocal: "5700 ZAR",
       priceInternational: "$350",
@@ -96,7 +96,7 @@ export default function ProductShowcase() {
                   <div className="relative z-10">
                     <div className="absolute inset-0 bg-primary/30 blur-2xl animate-pulse" />
                     <div className="relative bg-gradient-to-br from-primary/20 to-yellow-500/20 p-8 rounded-3xl border-2 border-primary/40">
-                      <Sparkles className="w-32 h-32 text-primary animate-float" />
+                      <Smartphone className="w-32 h-32 text-primary animate-float" />
                     </div>
                   </div>
 
