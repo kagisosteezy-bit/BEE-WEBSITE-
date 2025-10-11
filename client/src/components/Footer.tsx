@@ -12,10 +12,7 @@ export default function Footer() {
             <h3 className="font-display text-2xl font-bold text-primary mb-4">
               BumbleBee CeeS
             </h3>
-            <p className="text-muted-foreground mb-6 max-w-md">
-              Advanced AI-powered trading robot for mobile and laptop. Trade smarter with automated precision.
-            </p>
-            <div className="flex gap-3">
+            <div className="flex gap-3 mt-6">
               <Button 
                 size="icon" 
                 variant="outline"

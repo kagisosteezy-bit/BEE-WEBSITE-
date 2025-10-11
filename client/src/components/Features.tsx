@@ -26,7 +26,7 @@ export default function Features() {
     {
       icon: TrendingUp,
       title: "Proven Bot Execution",
-      description: "Watch how Our Tradingbot Plug and play, Watch how it execute trades. Experience seamless automation with real-time trade execution and precision-driven performance that delivers consistent results.",
+      description: "Watch how Our Tradingbot Plug and play, Watch how it execute trades. Experience seamless automation with real-time trade that delivers consistent results.",
       link: "https://www.instagram.com/bumblebee_cee_s?igsh=MTZwamdoaHc4cnY2ZQ=="
     },
     {
