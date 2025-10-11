@@ -176,7 +176,7 @@ export default function ProductShowcase() {
               >
                 {product.comingSoon && (
                   <Badge 
-                    className="absolute top-12 right-8 z-10 animate-pulse-glow font-aggressive text-lg px-6 py-2 tracking-wider rotate-45 origin-center"
+                    className="absolute -top-4 left-1/2 -translate-x-1/2 z-10 animate-pulse-glow font-aggressive text-lg px-6 py-2 tracking-wider"
                     data-testid="badge-coming-soon"
                   >
                     COMING SOON
