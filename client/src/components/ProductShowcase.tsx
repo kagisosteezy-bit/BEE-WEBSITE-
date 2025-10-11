@@ -1,12 +1,12 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Smartphone, Laptop, CheckCircle2, Layers } from "lucide-react";
+import { Sparkles, Laptop, CheckCircle2, Layers } from "lucide-react";
 
 export default function ProductShowcase() {
   const products = [
     {
-      icon: Smartphone,
+      icon: Sparkles,
       title: "Mobile Bot",
       priceLocal: "5700 ZAR",
       priceInternational: "$350",
@@ -18,7 +18,8 @@ export default function ProductShowcase() {
         "iOS & Android compatible",
         "Cloud-based execution",
         "24/7 automated trading"
-      ]
+      ],
+      comingSoon: true
     },
     {
       icon: Laptop,
@@ -95,7 +96,7 @@ export default function ProductShowcase() {
                   <div className="relative z-10">
                     <div className="absolute inset-0 bg-primary/30 blur-2xl animate-pulse" />
                     <div className="relative bg-gradient-to-br from-primary/20 to-yellow-500/20 p-8 rounded-3xl border-2 border-primary/40">
-                      <Smartphone className="w-32 h-32 text-primary animate-float" />
+                      <Sparkles className="w-32 h-32 text-primary animate-float" />
                     </div>
                   </div>
 
@@ -167,10 +168,20 @@ export default function ProductShowcase() {
             return (
               <Card 
                 key={index}
-                className="p-8 border-l-4 border-l-primary bg-card hover-elevate transition-all duration-300"
+                className={`p-8 border-l-4 border-l-primary bg-card transition-all duration-300 relative ${
+                  product.comingSoon ? 'opacity-40 pointer-events-none' : 'hover-elevate'
+                }`}
                 data-testid={`card-product-${index}`}
                 style={{ boxShadow: '0 0 20px rgba(234, 179, 8, 0.1)' }}
               >
+                {product.comingSoon && (
+                  <Badge 
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 animate-pulse-glow"
+                    data-testid="badge-coming-soon"
+                  >
+                    Coming Soon
+                  </Badge>
+                )}
                 <div className="space-y-6">
                   {/* Icon */}
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/30">
@@ -230,6 +241,7 @@ export default function ProductShowcase() {
                       className="w-full font-semibold"
                       onClick={() => handleGetStarted(product.title)}
                       data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
+                      disabled={product.comingSoon}
                     >
                       Get Started
                     </Button>
@@ -267,7 +279,7 @@ export default function ProductShowcase() {
                   <p className="text-muted-foreground text-sm mb-1">Local Price</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="font-display text-4xl font-bold text-primary">
-                      8200 ZAR
+                      8000 ZAR
                     </span>
                     <span className="text-primary font-semibold">
                       ONCE-OFF
@@ -278,7 +290,7 @@ export default function ProductShowcase() {
                   <p className="text-muted-foreground text-sm mb-1">International</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="font-display text-4xl font-bold text-primary">
-                      $530
+                      $515
                     </span>
                     <span className="text-primary font-semibold">
                       ONCE-OFF
