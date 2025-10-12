@@ -264,12 +264,12 @@ export default function ProductShowcase() {
           <Card className="p-8 text-center border-2 border-primary shadow-[0_0_30px_rgba(234,179,8,0.2)] hover-elevate transition-all duration-300 bg-white">
             <div className="space-y-6">
               {/* Icon */}
-              <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center mx-auto">
-                <Layers className="w-8 h-8 text-primary" />
+              <div className="w-16 h-16 rounded-full bg-black/10 border-2 border-black/30 flex items-center justify-center mx-auto">
+                <Layers className="w-8 h-8 text-black" />
               </div>
 
               {/* Title */}
-              <h3 className="font-aggressive text-3xl text-primary tracking-wider">
+              <h3 className="font-aggressive text-3xl text-black tracking-wider">
                 2 IN ONE
               </h3>
 
@@ -278,10 +278,10 @@ export default function ProductShowcase() {
                 <div className="text-center">
                   <p className="text-black text-sm mb-1">Local Price</p>
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="font-display text-4xl font-bold text-primary">
+                    <span className="font-display text-4xl font-bold text-black">
                       8000 ZAR
                     </span>
-                    <span className="text-primary font-semibold">
+                    <span className="text-black font-semibold">
                       ONCE-OFF
                     </span>
                   </div>
@@ -289,17 +289,17 @@ export default function ProductShowcase() {
                 <div className="text-center">
                   <p className="text-black text-sm mb-1">International</p>
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="font-display text-4xl font-bold text-primary">
+                    <span className="font-display text-4xl font-bold text-black">
                       $515
                     </span>
-                    <span className="text-primary font-semibold">
+                    <span className="text-black font-semibold">
                       ONCE-OFF
                     </span>
                   </div>
                 </div>
               </div>
 
-              <p className="text-xs text-primary/80 font-semibold text-center uppercase tracking-wide">
+              <p className="text-xs text-black font-semibold text-center uppercase tracking-wide">
                 ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
               </p>
 
