@@ -276,7 +276,7 @@ export default function ProductShowcase() {
               {/* Price */}
               <div className="space-y-3">
                 <div className="text-center">
-                  <p className="text-black text-sm mb-1">Local Price</p>
+                  <p className="text-orange-600 text-sm mb-1">Local Price</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="font-display text-4xl font-bold text-black">
                       8000 ZAR
@@ -287,7 +287,7 @@ export default function ProductShowcase() {
                   </div>
                 </div>
                 <div className="text-center">
-                  <p className="text-black text-sm mb-1">International</p>
+                  <p className="text-orange-600 text-sm mb-1">International</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="font-display text-4xl font-bold text-black">
                       $515
@@ -299,7 +299,7 @@ export default function ProductShowcase() {
                 </div>
               </div>
 
-              <p className="text-xs text-black font-semibold text-center uppercase tracking-wide">
+              <p className="text-xs text-orange-600 font-semibold text-center uppercase tracking-wide">
                 ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
               </p>
 
