@@ -261,7 +261,7 @@ export default function ProductShowcase() {
             Most Popular
           </Badge>
           
-          <Card className="p-8 text-center border-2 border-primary shadow-[0_0_30px_rgba(234,179,8,0.2)] hover-elevate transition-all duration-300">
+          <Card className="p-8 text-center border-2 border-primary shadow-[0_0_30px_rgba(234,179,8,0.2)] hover-elevate transition-all duration-300 bg-white">
             <div className="space-y-6">
               {/* Icon */}
               <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center mx-auto">
@@ -276,7 +276,7 @@ export default function ProductShowcase() {
               {/* Price */}
               <div className="space-y-3">
                 <div className="text-center">
-                  <p className="text-muted-foreground text-sm mb-1">Local Price</p>
+                  <p className="text-black text-sm mb-1">Local Price</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="font-display text-4xl font-bold text-primary">
                       8000 ZAR
@@ -287,7 +287,7 @@ export default function ProductShowcase() {
                   </div>
                 </div>
                 <div className="text-center">
-                  <p className="text-muted-foreground text-sm mb-1">International</p>
+                  <p className="text-black text-sm mb-1">International</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="font-display text-4xl font-bold text-primary">
                       $515
@@ -303,7 +303,7 @@ export default function ProductShowcase() {
                 ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
               </p>
 
-              <p className="text-muted-foreground">
+              <p className="text-black">
                 Get both Mobile Bot and Laptop Bot in one powerful package
               </p>
 
