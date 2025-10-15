@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Smartphone, Laptop, CheckCircle2, Layers } from "lucide-react";
+import bundleImage from "@assets/WhatsApp Image 2025-10-15 at 20.27.03_4f64e61d_1760554285121.jpg";
 
 export default function ProductShowcase() {
   const products = [
@@ -272,6 +273,16 @@ export default function ProductShowcase() {
               <h3 className="font-aggressive text-3xl text-black tracking-wider">
                 2 IN ONE
               </h3>
+
+              {/* Bundle Image */}
+              <div className="w-full max-w-sm mx-auto">
+                <img 
+                  src={bundleImage} 
+                  alt="BumbleBee CeeS Mobile and PC Bundle" 
+                  className="w-full h-auto rounded-md"
+                  data-testid="img-bundle"
+                />
+              </div>
 
               {/* Price */}
               <div className="space-y-3">
