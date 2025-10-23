@@ -2,13 +2,14 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Laptop, CheckCircle2 } from "lucide-react";
-import laptopBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
+import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
+import neonMountainsBackground from "@assets/Lebhafte 3d Darstellung Neonblauer Und Rosafarbener Berge In Verschiedenen Größen Vor Schwarzem Hintergrund, Berge Hügel, Hügel, Berg Hintergrund, Foto und Bild zum kostenlosen Download_1761213048334.jpg";
 
 export default function ProductShowcase() {
   const products = [
     {
       icon: Laptop,
-      title: "Laptop Bot",
+      title: "PC Bot",
       priceLocal: "2500 ZAR",
       priceInternational: "$180",
       period: "ONCE-OFF",
@@ -30,21 +31,26 @@ export default function ProductShowcase() {
 
   return (
     <section id="pricing" className="py-24 relative overflow-hidden">
-      {/* Background Grid */}
-      <div className="absolute inset-0 opacity-5">
+      {/* Neon Mountains Background with Animation */}
+      <div className="absolute inset-0">
         <div 
-          className="w-full h-full" 
+          className="absolute inset-0 opacity-20 animate-pulse"
           style={{
-            backgroundImage: `linear-gradient(hsl(45 100% 50% / 0.5) 1px, transparent 1px), linear-gradient(90deg, hsl(45 100% 50% / 0.5) 1px, transparent 1px)`,
-            backgroundSize: '30px 30px'
+            backgroundImage: `url(${neonMountainsBackground})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            animation: 'pulse 4s ease-in-out infinite'
           }}
         />
+        {/* Animated Glow Effect */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent animate-scan" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
-            Laptop Bot
+            PC Bot
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Professional-grade trading automation powered by advanced AI algorithms
@@ -77,13 +83,13 @@ export default function ProductShowcase() {
                     </p>
                   </div>
 
-                  {/* Laptop Bot Image */}
+                  {/* PC Bot Image */}
                   <div className="w-full">
                     <img 
-                      src={laptopBotImage} 
+                      src={pcBotImage} 
                       alt="BumbleBee CeeS PC Automation" 
                       className="w-full h-auto rounded-md"
-                      data-testid="img-laptop-bot"
+                      data-testid="img-pc-bot"
                     />
                   </div>
 
