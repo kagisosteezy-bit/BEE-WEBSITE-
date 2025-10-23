@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Laptop, CheckCircle2 } from "lucide-react";
 import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
-import neonMountainsBackground from "@assets/Lebhafte 3d Darstellung Neonblauer Und Rosafarbener Berge In Verschiedenen Größen Vor Schwarzem Hintergrund, Berge Hügel, Hügel, Berg Hintergrund, Foto und Bild zum kostenlosen Download_1761213048334.jpg";
 
 export default function ProductShowcase() {
   const products = [
@@ -30,23 +29,7 @@ export default function ProductShowcase() {
   };
 
   return (
-    <section id="pricing" className="py-24 relative overflow-hidden">
-      {/* Neon Mountains Background with Animation */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 opacity-20 animate-pulse"
-          style={{
-            backgroundImage: `url(${neonMountainsBackground})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            animation: 'pulse 4s ease-in-out infinite'
-          }}
-        />
-        {/* Animated Glow Effect */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent animate-scan" />
-      </div>
-
+    <section id="pricing" className="py-24 relative overflow-hidden bg-background">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
