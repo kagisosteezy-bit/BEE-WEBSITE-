@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Laptop, CheckCircle2 } from "lucide-react";
-import laptopBotImage from "@assets/WhatsApp Image 2025-10-22 at 21.55.20_0a33436e_1761211453524.jpg";
+import laptopBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
 
 export default function ProductShowcase() {
   const products = [
