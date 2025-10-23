@@ -1,5 +1,6 @@
 import { Cpu, Shield, Zap, TrendingUp, Clock, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import astronautBackground from "@assets/astronaut-space-background.jpg";
 
 export default function Features() {
   const features = [
@@ -33,10 +34,19 @@ export default function Features() {
 
   return (
     <section id="features" className="py-24 relative overflow-hidden bg-background">
-      {/* Diagonal Split Background */}
+      {/* Astronaut Space Background */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent" 
-             style={{ clipPath: 'polygon(0 0, 100% 0, 100% 50%, 0 100%)' }} />
+        <div 
+          className="absolute inset-0 opacity-15"
+          style={{
+            backgroundImage: `url(${astronautBackground})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        />
+        {/* Dark overlay for better text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/20" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
