@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Laptop, CheckCircle2 } from "lucide-react";
 import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
+import { useState, useEffect } from "react";
 
 export default function ProductShowcase() {
   const products = [
     {
       icon: Laptop,
       title: "PC Bot",
-      priceLocal: "2500 ZAR",
-      priceInternational: "$180",
+      priceLocal: "4999 ZAR",
       period: "ONCE-OFF",
       description: "Professional-grade trading bot for desktop power users",
       features: [
@@ -24,6 +24,31 @@ export default function ProductShowcase() {
     }
   ];
 
+  // Countdown Timer - 5 days from now
+  const calculateTimeLeft = () => {
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 5);
+    
+    const now = new Date();
+    const difference = targetDate.getTime() - now.getTime();
+    
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / 1000 / 60) % 60),
+      seconds: Math.floor((difference / 1000) % 60)
+    };
+  };
+
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   const handleGetStarted = (plan: string) => {
     console.log(`Get started with ${plan}`);
@@ -96,23 +121,62 @@ export default function ProductShowcase() {
 
                   {/* Price & Get Started */}
                   <div className="pt-4 border-t border-primary/20">
+                    {/* Countdown Timer */}
+                    <div className="mb-6">
+                      <div className="text-center mb-4">
+                        <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-2">
+                          Limited Time Offer Ends In:
+                        </p>
+                      </div>
+                      <div className="flex justify-center gap-3" data-testid="countdown-timer">
+                        {/* Days */}
+                        <div className="flex flex-col items-center">
+                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
+                            <span className="font-display text-3xl font-bold text-primary block">
+                              {String(timeLeft.days).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <span className="text-xs text-muted-foreground mt-1 uppercase tracking-wide">Days</span>
+                        </div>
+
+                        {/* Hours */}
+                        <div className="flex flex-col items-center">
+                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
+                            <span className="font-display text-3xl font-bold text-primary block">
+                              {String(timeLeft.hours).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <span className="text-xs text-muted-foreground mt-1 uppercase tracking-wide">Hours</span>
+                        </div>
+
+                        {/* Minutes */}
+                        <div className="flex flex-col items-center">
+                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
+                            <span className="font-display text-3xl font-bold text-primary block">
+                              {String(timeLeft.minutes).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <span className="text-xs text-muted-foreground mt-1 uppercase tracking-wide">Mins</span>
+                        </div>
+
+                        {/* Seconds */}
+                        <div className="flex flex-col items-center">
+                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
+                            <span className="font-display text-3xl font-bold text-primary block">
+                              {String(timeLeft.seconds).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <span className="text-xs text-muted-foreground mt-1 uppercase tracking-wide">Secs</span>
+                        </div>
+                      </div>
+                    </div>
+
                     <div className="space-y-2 mb-3">
                       <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">Local Price:</span>
                         <div className="flex items-baseline gap-1">
                           <span className="font-display text-2xl font-bold text-primary">
                             {product.priceLocal}
-                          </span>
-                          <span className="text-primary text-sm font-semibold">
-                            {product.period}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">International:</span>
-                        <div className="flex items-baseline gap-1">
-                          <span className="font-display text-2xl font-bold text-primary">
-                            {product.priceInternational}
                           </span>
                           <span className="text-primary text-sm font-semibold">
                             {product.period}
