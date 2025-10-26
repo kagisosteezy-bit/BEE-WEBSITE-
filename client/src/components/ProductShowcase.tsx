@@ -12,8 +12,12 @@ export default function ProductShowcase() {
     {
       icon: Laptop,
       title: "PC Bot",
-      priceLocal: "4999 ZAR",
+      priceLabel: "Local Price:",
+      price: "4999 ZAR",
+      discountPrice: "2500 ZAR",
+      savings: "2499 ZAR",
       period: "ONCE-OFF",
+      borderColor: "primary",
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "ADVANCED TRADINGBOT STRATEGY",
@@ -27,8 +31,12 @@ export default function ProductShowcase() {
     {
       icon: Laptop,
       title: "PC Bot",
-      priceLocal: "4999 ZAR",
+      priceLabel: "International Price:",
+      price: "$350 USD",
+      discountPrice: "$206 USD",
+      savings: "$144 USD",
       period: "ONCE-OFF",
+      borderColor: "blue",
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "ADVANCED TRADINGBOT STRATEGY",
@@ -87,9 +95,10 @@ export default function ProductShowcase() {
       const newIsPromoApplied = [...isPromoApplied];
       newIsPromoApplied[productIndex] = true;
       setIsPromoApplied(newIsPromoApplied);
+      const discountPrice = products[productIndex].discountPrice;
       toast({
         title: "🎉 Promo Code Applied!",
-        description: "You've unlocked the special discount price of 2500 ZAR!",
+        description: `You've unlocked the special discount price of ${discountPrice}!`,
         duration: 5000,
       });
     } else {
@@ -133,19 +142,34 @@ export default function ProductShowcase() {
             return (
               <Card 
                 key={index}
-                className="p-8 border-l-4 border-l-primary bg-card transition-all duration-300 hover-elevate"
+                className={`p-8 border-l-4 ${
+                  product.borderColor === 'blue' 
+                    ? 'border-l-blue-500' 
+                    : 'border-l-primary'
+                } bg-card transition-all duration-300 hover-elevate`}
                 data-testid={`card-product-${index}`}
-                style={{ boxShadow: '0 0 20px rgba(234, 179, 8, 0.1)' }}
+                style={{ 
+                  boxShadow: product.borderColor === 'blue' 
+                    ? '0 0 20px rgba(59, 130, 246, 0.2)' 
+                    : '0 0 20px rgba(234, 179, 8, 0.1)',
+                  borderImage: product.borderColor === 'blue' 
+                    ? 'linear-gradient(to bottom, #3b82f6, #1d4ed8) 1' 
+                    : undefined
+                }}
               >
                 <div className="space-y-6">
                   {/* Icon */}
-                  <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/30">
-                    <Icon className="w-8 h-8 text-primary" />
+                  <div className={`w-16 h-16 rounded-lg ${
+                    product.borderColor === 'blue' 
+                      ? 'bg-blue-500/10 border border-blue-500/30' 
+                      : 'bg-primary/10 border border-primary/30'
+                  } flex items-center justify-center`}>
+                    <Icon className={`w-8 h-8 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
                   </div>
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className="font-heading text-2xl font-bold text-primary mb-2">
+                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mb-2`}>
                       {product.title}
                     </h3>
                     <p className="text-muted-foreground">
@@ -165,7 +189,7 @@ export default function ProductShowcase() {
 
                   {/* Bot Features Heading */}
                   <div>
-                    <h4 className="font-heading text-xl font-bold text-primary mb-4">
+                    <h4 className={`font-heading text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mb-4`}>
                       BOT FEATURES
                     </h4>
                   </div>
@@ -174,7 +198,7 @@ export default function ProductShowcase() {
                   <ul className="space-y-3">
                     {product.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                        <CheckCircle2 className={`w-5 h-5 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mt-0.5 flex-shrink-0`} />
                         <span className="text-foreground">{feature}</span>
                       </li>
                     ))}
@@ -185,15 +209,19 @@ export default function ProductShowcase() {
                     {/* Countdown Timer */}
                     <div className="mb-6">
                       <div className="text-center mb-4">
-                        <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-2">
+                        <p className={`${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} text-sm font-semibold uppercase tracking-wide mb-2`}>
                           Limited Time Offer Ends In:
                         </p>
                       </div>
                       <div className="flex justify-center gap-3" data-testid="countdown-timer">
                         {/* Days */}
                         <div className="flex flex-col items-center">
-                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
-                            <span className="font-display text-3xl font-bold text-primary block">
+                          <div className={`${
+                            product.borderColor === 'blue' 
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
+                            <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.days).padStart(2, '0')}
                             </span>
                           </div>
@@ -202,8 +230,12 @@ export default function ProductShowcase() {
 
                         {/* Hours */}
                         <div className="flex flex-col items-center">
-                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
-                            <span className="font-display text-3xl font-bold text-primary block">
+                          <div className={`${
+                            product.borderColor === 'blue' 
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
+                            <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.hours).padStart(2, '0')}
                             </span>
                           </div>
@@ -212,8 +244,12 @@ export default function ProductShowcase() {
 
                         {/* Minutes */}
                         <div className="flex flex-col items-center">
-                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
-                            <span className="font-display text-3xl font-bold text-primary block">
+                          <div className={`${
+                            product.borderColor === 'blue' 
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
+                            <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.minutes).padStart(2, '0')}
                             </span>
                           </div>
@@ -222,8 +258,12 @@ export default function ProductShowcase() {
 
                         {/* Seconds */}
                         <div className="flex flex-col items-center">
-                          <div className="bg-primary/10 border-2 border-primary/30 rounded-lg p-3 min-w-[70px]">
-                            <span className="font-display text-3xl font-bold text-primary block">
+                          <div className={`${
+                            product.borderColor === 'blue' 
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
+                            <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.seconds).padStart(2, '0')}
                             </span>
                           </div>
@@ -233,10 +273,14 @@ export default function ProductShowcase() {
                     </div>
 
                     {/* Promo Code Section */}
-                    <div className="mb-6 p-4 bg-primary/5 border border-primary/20 rounded-lg">
+                    <div className={`mb-6 p-4 ${
+                      product.borderColor === 'blue' 
+                        ? 'bg-blue-500/5 border border-blue-500/20' 
+                        : 'bg-primary/5 border border-primary/20'
+                    } rounded-lg`}>
                       <div className="flex items-center gap-2 mb-3">
-                        <Tag className="w-4 h-4 text-primary" />
-                        <span className="text-sm font-semibold text-primary uppercase tracking-wide">
+                        <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
+                        <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
                           Have a Promo Code?
                         </span>
                       </div>
@@ -246,7 +290,11 @@ export default function ProductShowcase() {
                           placeholder="Enter code"
                           value={promoCodes[index]}
                           onChange={(e) => handlePromoCodeChange(index, e.target.value)}
-                          className="flex-1 uppercase border-primary/30 focus:border-primary"
+                          className={`flex-1 uppercase ${
+                            product.borderColor === 'blue' 
+                              ? 'border-blue-500/30 focus:border-blue-500' 
+                              : 'border-primary/30 focus:border-primary'
+                          }`}
                           data-testid={`input-promo-code-${index}`}
                           disabled={isPromoApplied[index]}
                         />
@@ -262,8 +310,8 @@ export default function ProductShowcase() {
                       </div>
                       {isPromoApplied[index] && (
                         <div className="mt-2 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-primary" />
-                          <span className="text-sm text-primary font-semibold">
+                          <CheckCircle2 className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
+                          <span className={`text-sm ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} font-semibold`}>
                             Discount code active!
                           </span>
                         </div>
@@ -277,18 +325,18 @@ export default function ProductShowcase() {
                           <span className="text-muted-foreground text-sm line-through">Original Price:</span>
                           <div className="flex items-baseline gap-1">
                             <span className="font-display text-lg font-bold text-muted-foreground line-through">
-                              4999 ZAR
+                              {product.price}
                             </span>
                           </div>
                         </div>
                       )}
                       <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">{isPromoApplied[index] ? "Discount Price:" : "Local Price:"}</span>
+                        <span className="text-muted-foreground text-sm">{isPromoApplied[index] ? "Discount Price:" : product.priceLabel}</span>
                         <div className="flex items-baseline gap-1">
-                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : 'text-primary'}`}>
-                            {isPromoApplied[index] ? "2500 ZAR" : product.priceLocal}
+                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`}>
+                            {isPromoApplied[index] ? product.discountPrice : product.price}
                           </span>
-                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : 'text-primary'}`}>
+                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`}>
                             {product.period}
                           </span>
                         </div>
@@ -296,7 +344,7 @@ export default function ProductShowcase() {
                       {isPromoApplied[index] && (
                         <div className="text-center">
                           <Badge className="bg-green-500/20 text-green-500 border-green-500/30 font-semibold">
-                            You Save 2499 ZAR (50% OFF)
+                            You Save {product.savings} (50% OFF)
                           </Badge>
                         </div>
                       )}
