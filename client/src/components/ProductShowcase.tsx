@@ -24,13 +24,24 @@ export default function ProductShowcase() {
     }
   ];
 
-  // Countdown Timer - 5 days from now
+  // Countdown Timer - Ends October 31, 2025 in South African Time (SAST - UTC+2)
   const calculateTimeLeft = () => {
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 5);
+    // Target: October 31, 2025 23:59:59 SAST
+    const targetDate = new Date('2025-10-31T23:59:59+02:00');
     
+    // Current time in South African Time (SAST - UTC+2)
     const now = new Date();
-    const difference = targetDate.getTime() - now.getTime();
+    const sastOffset = 2 * 60; // SAST is UTC+2 (120 minutes)
+    const localOffset = now.getTimezoneOffset(); // Local timezone offset in minutes
+    const offsetDifference = (sastOffset + localOffset) * 60 * 1000; // Convert to milliseconds
+    const nowSAST = new Date(now.getTime() + offsetDifference);
+    
+    const difference = targetDate.getTime() - nowSAST.getTime();
+    
+    // If countdown is finished, show zeros
+    if (difference <= 0) {
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
     
     return {
       days: Math.floor(difference / (1000 * 60 * 60 * 24)),
