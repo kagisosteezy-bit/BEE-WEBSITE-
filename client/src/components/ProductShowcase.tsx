@@ -218,7 +218,7 @@ export default function ProductShowcase() {
                       <div className="flex gap-2">
                         <Input
                           type="text"
-                          placeholder="Enter code (e.g., BEE2025)"
+                          placeholder="Enter code"
                           value={promoCode}
                           onChange={(e) => setPromoCode(e.target.value)}
                           className="flex-1 uppercase border-primary/30 focus:border-primary"
