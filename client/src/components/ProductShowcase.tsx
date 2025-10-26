@@ -14,11 +14,12 @@ export default function ProductShowcase() {
       period: "ONCE-OFF",
       description: "Professional-grade trading bot for desktop power users",
       features: [
-        "Advanced charting tools",
-        "Multi-exchange support",
-        "Customizable strategies",
-        "High-frequency trading",
-        "Detailed analytics dashboard"
+        "ADVANCED TRADINGBOT STRATEGY",
+        "WORKS ON ANY BROKER",
+        "WORKS ON CURRENCIES & INDICES",
+        "WORKS ON FOREX & CRYPTO",
+        "WORKS ON MT4 & MT5 PLATFORMS",
+        "FEATURES LATEST PLUG & PLAY"
       ]
     }
   ];
@@ -74,6 +75,13 @@ export default function ProductShowcase() {
                       className="w-full h-auto rounded-md"
                       data-testid="img-pc-bot"
                     />
+                  </div>
+
+                  {/* Bot Features Heading */}
+                  <div>
+                    <h4 className="font-heading text-xl font-bold text-primary mb-4">
+                      BOT FEATURES
+                    </h4>
                   </div>
 
                   {/* Features List */}
