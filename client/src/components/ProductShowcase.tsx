@@ -23,6 +23,21 @@ export default function ProductShowcase() {
         "WORKS ON MT4 & MT5 PLATFORMS",
         "FEATURES LATEST PLUG & PLAY"
       ]
+    },
+    {
+      icon: Laptop,
+      title: "PC Bot",
+      priceLocal: "4999 ZAR",
+      period: "ONCE-OFF",
+      description: "Professional-grade trading bot for desktop power users",
+      features: [
+        "ADVANCED TRADINGBOT STRATEGY",
+        "WORKS ON ANY BROKER",
+        "WORKS ON CURRENCIES & INDICES",
+        "WORKS ON FOREX & CRYPTO",
+        "WORKS ON MT4 & MT5 PLATFORMS",
+        "FEATURES LATEST PLUG & PLAY"
+      ]
     }
   ];
 
@@ -54,8 +69,8 @@ export default function ProductShowcase() {
   };
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-  const [promoCode, setPromoCode] = useState("");
-  const [isPromoApplied, setIsPromoApplied] = useState(false);
+  const [promoCodes, setPromoCodes] = useState<string[]>(["", ""]);
+  const [isPromoApplied, setIsPromoApplied] = useState<boolean[]>([false, false]);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -66,17 +81,21 @@ export default function ProductShowcase() {
     return () => clearInterval(timer);
   }, []);
 
-  const handleApplyPromo = () => {
+  const handleApplyPromo = (productIndex: number) => {
     const validCode = "BEE2025";
-    if (promoCode.trim().toUpperCase() === validCode) {
-      setIsPromoApplied(true);
+    if (promoCodes[productIndex].trim().toUpperCase() === validCode) {
+      const newIsPromoApplied = [...isPromoApplied];
+      newIsPromoApplied[productIndex] = true;
+      setIsPromoApplied(newIsPromoApplied);
       toast({
         title: "🎉 Promo Code Applied!",
         description: "You've unlocked the special discount price of 2500 ZAR!",
         duration: 5000,
       });
     } else {
-      setIsPromoApplied(false);
+      const newIsPromoApplied = [...isPromoApplied];
+      newIsPromoApplied[productIndex] = false;
+      setIsPromoApplied(newIsPromoApplied);
       toast({
         title: "Invalid Promo Code",
         description: "Please check your code and try again.",
@@ -84,6 +103,12 @@ export default function ProductShowcase() {
         duration: 3000,
       });
     }
+  };
+
+  const handlePromoCodeChange = (productIndex: number, value: string) => {
+    const newPromoCodes = [...promoCodes];
+    newPromoCodes[productIndex] = value;
+    setPromoCodes(newPromoCodes);
   };
 
   const handleGetStarted = (plan: string) => {
@@ -102,7 +127,7 @@ export default function ProductShowcase() {
           </p>
         </div>
 
-        <div className="max-w-2xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto">
           {products.map((product, index) => {
             const Icon = product.icon;
             return (
@@ -219,23 +244,23 @@ export default function ProductShowcase() {
                         <Input
                           type="text"
                           placeholder="Enter code"
-                          value={promoCode}
-                          onChange={(e) => setPromoCode(e.target.value)}
+                          value={promoCodes[index]}
+                          onChange={(e) => handlePromoCodeChange(index, e.target.value)}
                           className="flex-1 uppercase border-primary/30 focus:border-primary"
-                          data-testid="input-promo-code"
-                          disabled={isPromoApplied}
+                          data-testid={`input-promo-code-${index}`}
+                          disabled={isPromoApplied[index]}
                         />
                         <Button
-                          onClick={handleApplyPromo}
-                          variant={isPromoApplied ? "default" : "outline"}
+                          onClick={() => handleApplyPromo(index)}
+                          variant={isPromoApplied[index] ? "default" : "outline"}
                           className="font-semibold"
-                          data-testid="button-apply-promo"
-                          disabled={isPromoApplied}
+                          data-testid={`button-apply-promo-${index}`}
+                          disabled={isPromoApplied[index]}
                         >
-                          {isPromoApplied ? "Applied ✓" : "Apply"}
+                          {isPromoApplied[index] ? "Applied ✓" : "Apply"}
                         </Button>
                       </div>
-                      {isPromoApplied && (
+                      {isPromoApplied[index] && (
                         <div className="mt-2 flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-primary" />
                           <span className="text-sm text-primary font-semibold">
@@ -247,7 +272,7 @@ export default function ProductShowcase() {
 
                     {/* Price Display */}
                     <div className="space-y-2 mb-3">
-                      {isPromoApplied && (
+                      {isPromoApplied[index] && (
                         <div className="flex items-center justify-between">
                           <span className="text-muted-foreground text-sm line-through">Original Price:</span>
                           <div className="flex items-baseline gap-1">
@@ -258,17 +283,17 @@ export default function ProductShowcase() {
                         </div>
                       )}
                       <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">{isPromoApplied ? "Discount Price:" : "Local Price:"}</span>
+                        <span className="text-muted-foreground text-sm">{isPromoApplied[index] ? "Discount Price:" : "Local Price:"}</span>
                         <div className="flex items-baseline gap-1">
-                          <span className={`font-display text-2xl font-bold ${isPromoApplied ? 'text-green-500' : 'text-primary'}`}>
-                            {isPromoApplied ? "2500 ZAR" : product.priceLocal}
+                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : 'text-primary'}`}>
+                            {isPromoApplied[index] ? "2500 ZAR" : product.priceLocal}
                           </span>
-                          <span className={`text-sm font-semibold ${isPromoApplied ? 'text-green-500' : 'text-primary'}`}>
+                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : 'text-primary'}`}>
                             {product.period}
                           </span>
                         </div>
                       </div>
-                      {isPromoApplied && (
+                      {isPromoApplied[index] && (
                         <div className="text-center">
                           <Badge className="bg-green-500/20 text-green-500 border-green-500/30 font-semibold">
                             You Save 2499 ZAR (50% OFF)
