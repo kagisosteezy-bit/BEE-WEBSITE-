@@ -142,19 +142,27 @@ export default function ProductShowcase() {
             return (
               <Card 
                 key={index}
-                className={`p-8 border-8 ${
+                className={`p-8 border-l-4 ${
                   product.borderColor === 'blue' 
-                    ? 'border-blue-500' 
-                    : 'border-primary'
-                } bg-card`}
+                    ? 'border-l-blue-500' 
+                    : 'border-l-primary'
+                } bg-card transition-all duration-300 hover-elevate`}
                 data-testid={`card-product-${index}`}
+                style={{ 
+                  boxShadow: product.borderColor === 'blue' 
+                    ? '0 0 20px rgba(59, 130, 246, 0.2)' 
+                    : '0 0 20px rgba(234, 179, 8, 0.1)',
+                  borderImage: product.borderColor === 'blue' 
+                    ? 'linear-gradient(to bottom, #3b82f6, #1d4ed8) 1' 
+                    : undefined
+                }}
               >
                 <div className="space-y-6">
                   {/* Icon */}
-                  <div className={`w-16 h-16 border-4 ${
+                  <div className={`w-16 h-16 rounded-lg ${
                     product.borderColor === 'blue' 
-                      ? 'bg-blue-500/10 border-blue-500' 
-                      : 'bg-primary/10 border-primary'
+                      ? 'bg-blue-500/10 border border-blue-500/30' 
+                      : 'bg-primary/10 border border-primary/30'
                   } flex items-center justify-center`}>
                     <Icon className={`w-8 h-8 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
                   </div>
@@ -174,7 +182,7 @@ export default function ProductShowcase() {
                     <img 
                       src={pcBotImage} 
                       alt="BumbleBee CeeS PC Automation" 
-                      className="w-full h-auto"
+                      className="w-full h-auto rounded-md"
                       data-testid="img-pc-bot"
                     />
                   </div>
@@ -210,9 +218,9 @@ export default function ProductShowcase() {
                         <div className="flex flex-col items-center">
                           <div className={`${
                             product.borderColor === 'blue' 
-                              ? 'bg-blue-500/10 border-4 border-blue-500' 
-                              : 'bg-primary/10 border-4 border-primary'
-                          } p-3 min-w-[70px]`}>
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
                             <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.days).padStart(2, '0')}
                             </span>
@@ -224,9 +232,9 @@ export default function ProductShowcase() {
                         <div className="flex flex-col items-center">
                           <div className={`${
                             product.borderColor === 'blue' 
-                              ? 'bg-blue-500/10 border-4 border-blue-500' 
-                              : 'bg-primary/10 border-4 border-primary'
-                          } p-3 min-w-[70px]`}>
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
                             <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.hours).padStart(2, '0')}
                             </span>
@@ -238,9 +246,9 @@ export default function ProductShowcase() {
                         <div className="flex flex-col items-center">
                           <div className={`${
                             product.borderColor === 'blue' 
-                              ? 'bg-blue-500/10 border-4 border-blue-500' 
-                              : 'bg-primary/10 border-4 border-primary'
-                          } p-3 min-w-[70px]`}>
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
                             <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.minutes).padStart(2, '0')}
                             </span>
@@ -252,9 +260,9 @@ export default function ProductShowcase() {
                         <div className="flex flex-col items-center">
                           <div className={`${
                             product.borderColor === 'blue' 
-                              ? 'bg-blue-500/10 border-4 border-blue-500' 
-                              : 'bg-primary/10 border-4 border-primary'
-                          } p-3 min-w-[70px]`}>
+                              ? 'bg-blue-500/10 border-2 border-blue-500/30' 
+                              : 'bg-primary/10 border-2 border-primary/30'
+                          } rounded-lg p-3 min-w-[70px]`}>
                             <span className={`font-display text-3xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} block`}>
                               {String(timeLeft.seconds).padStart(2, '0')}
                             </span>
@@ -267,9 +275,9 @@ export default function ProductShowcase() {
                     {/* Promo Code Section */}
                     <div className={`mb-6 p-4 ${
                       product.borderColor === 'blue' 
-                        ? 'bg-blue-500/5 border-4 border-blue-500' 
-                        : 'bg-primary/5 border-4 border-primary'
-                    }`}>
+                        ? 'bg-blue-500/5 border border-blue-500/20' 
+                        : 'bg-primary/5 border border-primary/20'
+                    } rounded-lg`}>
                       <div className="flex items-center gap-2 mb-3">
                         <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
                         <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
