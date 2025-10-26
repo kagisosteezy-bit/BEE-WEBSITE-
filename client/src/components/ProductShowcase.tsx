@@ -1,9 +1,11 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Laptop, CheckCircle2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Laptop, CheckCircle2, Tag } from "lucide-react";
 import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
 import { useState, useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProductShowcase() {
   const products = [
@@ -52,6 +54,9 @@ export default function ProductShowcase() {
   };
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+  const [promoCode, setPromoCode] = useState("");
+  const [isPromoApplied, setIsPromoApplied] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -60,6 +65,26 @@ export default function ProductShowcase() {
 
     return () => clearInterval(timer);
   }, []);
+
+  const handleApplyPromo = () => {
+    const validCode = "BEE2025";
+    if (promoCode.trim().toUpperCase() === validCode) {
+      setIsPromoApplied(true);
+      toast({
+        title: "🎉 Promo Code Applied!",
+        description: "You've unlocked the special discount price of 2500 ZAR!",
+        duration: 5000,
+      });
+    } else {
+      setIsPromoApplied(false);
+      toast({
+        title: "Invalid Promo Code",
+        description: "Please check your code and try again.",
+        variant: "destructive",
+        duration: 3000,
+      });
+    }
+  };
 
   const handleGetStarted = (plan: string) => {
     console.log(`Get started with ${plan}`);
@@ -182,18 +207,74 @@ export default function ProductShowcase() {
                       </div>
                     </div>
 
-                    <div className="space-y-2 mb-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">Local Price:</span>
-                        <div className="flex items-baseline gap-1">
-                          <span className="font-display text-2xl font-bold text-primary">
-                            {product.priceLocal}
+                    {/* Promo Code Section */}
+                    <div className="mb-6 p-4 bg-primary/5 border border-primary/20 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Tag className="w-4 h-4 text-primary" />
+                        <span className="text-sm font-semibold text-primary uppercase tracking-wide">
+                          Have a Promo Code?
+                        </span>
+                      </div>
+                      <div className="flex gap-2">
+                        <Input
+                          type="text"
+                          placeholder="Enter code (e.g., BEE2025)"
+                          value={promoCode}
+                          onChange={(e) => setPromoCode(e.target.value)}
+                          className="flex-1 uppercase border-primary/30 focus:border-primary"
+                          data-testid="input-promo-code"
+                          disabled={isPromoApplied}
+                        />
+                        <Button
+                          onClick={handleApplyPromo}
+                          variant={isPromoApplied ? "default" : "outline"}
+                          className="font-semibold"
+                          data-testid="button-apply-promo"
+                          disabled={isPromoApplied}
+                        >
+                          {isPromoApplied ? "Applied ✓" : "Apply"}
+                        </Button>
+                      </div>
+                      {isPromoApplied && (
+                        <div className="mt-2 flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-primary" />
+                          <span className="text-sm text-primary font-semibold">
+                            Discount code active!
                           </span>
-                          <span className="text-primary text-sm font-semibold">
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Price Display */}
+                    <div className="space-y-2 mb-3">
+                      {isPromoApplied && (
+                        <div className="flex items-center justify-between">
+                          <span className="text-muted-foreground text-sm line-through">Original Price:</span>
+                          <div className="flex items-baseline gap-1">
+                            <span className="font-display text-lg font-bold text-muted-foreground line-through">
+                              4999 ZAR
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground text-sm">{isPromoApplied ? "Discount Price:" : "Local Price:"}</span>
+                        <div className="flex items-baseline gap-1">
+                          <span className={`font-display text-2xl font-bold ${isPromoApplied ? 'text-green-500' : 'text-primary'}`}>
+                            {isPromoApplied ? "2500 ZAR" : product.priceLocal}
+                          </span>
+                          <span className={`text-sm font-semibold ${isPromoApplied ? 'text-green-500' : 'text-primary'}`}>
                             {product.period}
                           </span>
                         </div>
                       </div>
+                      {isPromoApplied && (
+                        <div className="text-center">
+                          <Badge className="bg-green-500/20 text-green-500 border-green-500/30 font-semibold">
+                            You Save 2499 ZAR (50% OFF)
+                          </Badge>
+                        </div>
+                      )}
                     </div>
                     <p className="text-xs text-primary/80 font-semibold text-center mb-3 uppercase tracking-wide">
                       ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
