@@ -56,7 +56,7 @@ export default function Hero() {
       <div className="relative z-10 container mx-auto px-4">
         <div className="max-w-4xl">
           {/* Premium Badge */}
-          <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-gradient-to-r from-primary/20 to-yellow-500/20 border border-primary/40 backdrop-blur-sm mb-8">
+          <div className="inline-flex items-center gap-2 px-6 py-2 bg-primary/20 border-4 border-primary mb-8">
             <Sparkles className="w-4 h-4 text-primary" />
             <span className="text-sm font-semibold text-primary tracking-wide">AI-POWERED PRECISION TRADING</span>
           </div>
@@ -64,7 +64,7 @@ export default function Hero() {
           {/* Main Heading */}
           <h1 className="font-aggressive text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-none mb-6 tracking-wider">
             <span className="block text-foreground mb-2">BUMBLEBEE</span>
-            <span className="block bg-gradient-to-r from-yellow-300 via-primary to-yellow-400 bg-clip-text text-transparent">
+            <span className="block text-primary">
               CeeS
             </span>
           </h1>
@@ -93,7 +93,7 @@ export default function Hero() {
             <Button 
               size="lg" 
               variant="outline" 
-              className="text-lg px-10 py-7 font-bold backdrop-blur-sm"
+              className="text-lg px-10 py-7 font-bold"
               onClick={() => scrollToSection('features')}
               data-testid="button-learn-more"
             >
@@ -111,8 +111,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Glow Effect */}
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10" />
+      {/* Removed glow effect for retro style */}
     </section>
   );
 }

@@ -79,7 +79,7 @@
   --font-sans: Space Grotesk, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
-  --radius: .5rem; /* 8px */
+  --radius: 0rem; /* NO ROUNDED CORNERS - RETRO STYLE */
   --shadow-2xs: 0px 2px 0px 0px hsl(45 100% 50% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(45 100% 50% / 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(45 100% 50% / 0.00), 0px 1px 2px -1px hsl(45 100% 50% / 0.00);

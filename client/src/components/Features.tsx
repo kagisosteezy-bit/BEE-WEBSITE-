@@ -68,13 +68,10 @@ export default function Features() {
                 className="group relative"
                 data-testid={`feature-${index}`}
               >
-                {/* Glowing Border Effect */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-yellow-500/50 rounded-lg opacity-0 group-hover:opacity-100 blur transition duration-300" />
-                
-                <div className="relative p-8 rounded-lg bg-card border border-primary/20 hover-elevate transition-all duration-300">
+                <div className="relative p-8 bg-card border-4 border-primary">
                   <div className="flex items-start gap-4">
-                    {/* Icon Circle */}
-                    <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    {/* Icon Square */}
+                    <div className="flex-shrink-0 w-14 h-14 bg-primary/10 border-4 border-primary flex items-center justify-center">
                       <Icon className="w-7 h-7 text-primary" />
                     </div>
 
@@ -105,8 +102,7 @@ export default function Features() {
                     </div>
                   </div>
                   
-                  {/* Accent Line */}
-                  <div className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-primary to-transparent w-0 group-hover:w-full transition-all duration-500" />
+                  {/* Removed accent line for retro style */}
                 </div>
               </div>
             );
