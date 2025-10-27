@@ -12,6 +12,7 @@ export default function ProductShowcase() {
     {
       icon: Laptop,
       title: "PC Bot",
+      subtitle: "LOCAL CLIENTS",
       priceLabel: "Local Price:",
       price: "4999 ZAR",
       discountPrice: "2500 ZAR",
@@ -31,6 +32,7 @@ export default function ProductShowcase() {
     {
       icon: Laptop,
       title: "PC Bot",
+      subtitle: "INTERNATIONAL CLIENTS",
       priceLabel: "International Price:",
       price: "$350 USD",
       discountPrice: "$206 USD",
@@ -175,9 +177,12 @@ export default function ProductShowcase() {
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mb-2`}>
+                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mb-1`}>
                       {product.title}
                     </h3>
+                    <p className={`font-heading text-sm font-bold ${product.borderColor === 'blue' ? 'text-blue-400' : 'text-primary/80'} mb-2 uppercase tracking-wide`}>
+                      {product.subtitle}
+                    </p>
                     <p className="text-muted-foreground">
                       {product.description}
                     </p>
@@ -284,49 +289,15 @@ export default function ProductShowcase() {
                         ? 'bg-blue-500/5 border border-blue-500/20' 
                         : 'bg-primary/5 border border-primary/20'
                     } rounded-lg`}>
-                      <div className="mb-3">
-                        <div className="flex items-center gap-2 mb-1">
-                          <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
-                          <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
-                            Have a Promo Code?
-                          </span>
-                        </div>
-                        <p className={`text-xs ${product.borderColor === 'blue' ? 'text-blue-500/80' : 'text-primary/80'} font-semibold uppercase tracking-wide`}>
-                          ENTER PROMO CODE TO GET DISCOUNT
-                        </p>
+                      <div className="flex items-center gap-2 mb-1">
+                        <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
+                        <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
+                          Have a Promo Code?
+                        </span>
                       </div>
-                      <div className="flex gap-2">
-                        <Input
-                          type="text"
-                          placeholder=""
-                          value={promoCodes[index]}
-                          onChange={(e) => handlePromoCodeChange(index, e.target.value)}
-                          className={`flex-1 uppercase ${
-                            product.borderColor === 'blue' 
-                              ? 'border-blue-500/30 focus:border-blue-500' 
-                              : 'border-primary/30 focus:border-primary'
-                          }`}
-                          data-testid={`input-promo-code-${index}`}
-                          disabled={isPromoApplied[index]}
-                        />
-                        <Button
-                          onClick={() => handleApplyPromo(index)}
-                          variant={isPromoApplied[index] ? "default" : "outline"}
-                          className="font-semibold"
-                          data-testid={`button-apply-promo-${index}`}
-                          disabled={isPromoApplied[index]}
-                        >
-                          {isPromoApplied[index] ? "✓" : ""}
-                        </Button>
-                      </div>
-                      {isPromoApplied[index] && (
-                        <div className="mt-2 flex items-center gap-2">
-                          <CheckCircle2 className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
-                          <span className={`text-sm ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} font-semibold`}>
-                            Discount code active!
-                          </span>
-                        </div>
-                      )}
+                      <p className={`text-xs ${product.borderColor === 'blue' ? 'text-blue-500/80' : 'text-primary/80'} font-semibold uppercase tracking-wide`}>
+                        ENTER PROMO CODE TO GET DISCOUNT
+                      </p>
                     </div>
 
                     {/* Price Display */}
