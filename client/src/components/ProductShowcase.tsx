@@ -120,8 +120,14 @@ export default function ProductShowcase() {
     setPromoCodes(newPromoCodes);
   };
 
-  const handleGetStarted = (plan: string) => {
-    console.log(`Get started with ${plan}`);
+  const handleGetStarted = (productIndex: number) => {
+    // First box (Local) -> WhatsApp
+    // Second box (International) -> Whop checkout
+    const urls = [
+      "https://wa.me/27792620133",
+      "https://whop.com/checkout/plan_0cd7sMHVLdWD7?d2c=true"
+    ];
+    window.open(urls[productIndex], '_blank');
   };
 
   return (
@@ -278,16 +284,21 @@ export default function ProductShowcase() {
                         ? 'bg-blue-500/5 border border-blue-500/20' 
                         : 'bg-primary/5 border border-primary/20'
                     } rounded-lg`}>
-                      <div className="flex items-center gap-2 mb-3">
-                        <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
-                        <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
-                          Have a Promo Code?
-                        </span>
+                      <div className="mb-3">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
+                          <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
+                            Have a Promo Code?
+                          </span>
+                        </div>
+                        <p className={`text-xs ${product.borderColor === 'blue' ? 'text-blue-500/80' : 'text-primary/80'} font-semibold uppercase tracking-wide`}>
+                          ENTER PROMO CODE TO GET DISCOUNT
+                        </p>
                       </div>
                       <div className="flex gap-2">
                         <Input
                           type="text"
-                          placeholder="Enter code"
+                          placeholder=""
                           value={promoCodes[index]}
                           onChange={(e) => handlePromoCodeChange(index, e.target.value)}
                           className={`flex-1 uppercase ${
@@ -305,7 +316,7 @@ export default function ProductShowcase() {
                           data-testid={`button-apply-promo-${index}`}
                           disabled={isPromoApplied[index]}
                         >
-                          {isPromoApplied[index] ? "Applied ✓" : "Apply"}
+                          {isPromoApplied[index] ? "✓" : ""}
                         </Button>
                       </div>
                       {isPromoApplied[index] && (
@@ -354,7 +365,7 @@ export default function ProductShowcase() {
                     </p>
                     <Button 
                       className="w-full font-semibold"
-                      onClick={() => handleGetStarted(product.title)}
+                      onClick={() => handleGetStarted(index)}
                       data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
                     >
                       Get Started
