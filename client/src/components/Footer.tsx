@@ -69,18 +69,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-primary/20 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-8 border-t border-primary/20 flex flex-col md:flex-row justify-center items-center gap-4">
           <p className="text-muted-foreground text-sm">
             © 2025 BumbleBee CeeS. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm">
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              Terms of Service
-            </a>
-          </div>
         </div>
       </div>
 
