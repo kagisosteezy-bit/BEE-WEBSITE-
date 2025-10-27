@@ -123,11 +123,11 @@ export default function ProductShowcase() {
   };
 
   const handleGetStarted = (productIndex: number) => {
-    // First box (Local) -> WhatsApp
+    // First box (Local) -> Whop checkout
     // Second box (International) -> Whop checkout
     const urls = [
-      "https://wa.me/27792620133",
-      "https://whop.com/checkout/plan_0cd7sMHVLdWD7?d2c=true"
+      "https://whop.com/checkout/plan_n62t6yXjqM9FD?d2c=true",
+      "https://whop.com/checkout/plan_O9PpZiMsx1RMz?d2c=true"
     ];
     window.open(urls[productIndex], '_blank');
   };
