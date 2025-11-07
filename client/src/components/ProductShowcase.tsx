@@ -15,9 +15,9 @@ export default function ProductShowcase() {
       title: "PC Bot",
       subtitle: "LOCAL CLIENTS",
       priceLabel: "Local Price:",
-      price: "4999 ZAR",
+      price: "2500 ZAR",
       discountPrice: "2500 ZAR",
-      savings: "2499 ZAR",
+      savings: "0 ZAR",
       period: "ONCE-OFF",
       borderColor: "primary",
       description: "Professional-grade trading bot for desktop power users",
@@ -35,9 +35,9 @@ export default function ProductShowcase() {
       title: "PC Bot",
       subtitle: "INTERNATIONAL CLIENTS",
       priceLabel: "International Price:",
-      price: "$350 USD",
-      discountPrice: "$206 USD",
-      savings: "$144 USD",
+      price: "$250 USD",
+      discountPrice: "$250 USD",
+      savings: "$0 USD",
       period: "ONCE-OFF",
       borderColor: "blue",
       description: "Professional-grade trading bot for desktop power users",
@@ -130,7 +130,7 @@ export default function ProductShowcase() {
       setLocation('/local-payment');
     } else {
       // Second box (International) -> Open Whop checkout
-      window.open("https://whop.com/checkout/plan_O9PpZiMsx1RMz?d2c=true", '_blank');
+      window.open("https://whop.com/checkout/plan_Absonc2Kz4ycT?d2c=true", '_blank');
     }
   };
 
