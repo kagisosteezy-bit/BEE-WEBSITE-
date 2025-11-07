@@ -6,6 +6,7 @@ import { Laptop, CheckCircle2, Tag } from "lucide-react";
 import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 
 export default function ProductShowcase() {
   const products = [
@@ -82,6 +83,7 @@ export default function ProductShowcase() {
   const [promoCodes, setPromoCodes] = useState<string[]>(["", ""]);
   const [isPromoApplied, setIsPromoApplied] = useState<boolean[]>([false, false]);
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -123,13 +125,13 @@ export default function ProductShowcase() {
   };
 
   const handleGetStarted = (productIndex: number) => {
-    // First box (Local) -> Whop checkout
-    // Second box (International) -> Whop checkout
-    const urls = [
-      "https://whop.com/checkout/plan_n62t6yXjqM9FD?d2c=true",
-      "https://whop.com/checkout/plan_O9PpZiMsx1RMz?d2c=true"
-    ];
-    window.open(urls[productIndex], '_blank');
+    if (productIndex === 0) {
+      // First box (Local) -> Navigate to local payment page
+      setLocation('/local-payment');
+    } else {
+      // Second box (International) -> Open Whop checkout
+      window.open("https://whop.com/checkout/plan_O9PpZiMsx1RMz?d2c=true", '_blank');
+    }
   };
 
   return (

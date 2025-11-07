@@ -1,0 +1,131 @@
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Copy, ArrowLeft } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Link } from "wouter";
+import { SiWhatsapp } from "react-icons/si";
+
+export default function LocalPayment() {
+  const { toast } = useToast();
+
+  const copyToClipboard = (text: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    toast({
+      title: "Copied!",
+      description: `${label} copied to clipboard`,
+      duration: 2000,
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-primary/20 bg-card/30">
+        <div className="container mx-auto px-4 py-4">
+          <Link href="/">
+            <Button variant="ghost" className="gap-2" data-testid="button-back-home">
+              <ArrowLeft className="w-4 h-4" />
+              Back to Home
+            </Button>
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-12">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-8">
+            <h1 className="font-display text-4xl font-bold text-primary mb-2">
+              Local Payment Details
+            </h1>
+            <p className="text-muted-foreground">
+              Please make your payment to one of the bank accounts below
+            </p>
+          </div>
+
+          {/* Capitec Bank */}
+          <Card className="p-6 mb-6 border-l-4 border-l-primary bg-card">
+            <h2 className="font-heading text-2xl font-bold text-primary mb-6 text-center">
+              CAPITEC BANK
+            </h2>
+            
+            <div className="space-y-4">
+              {/* Account Number */}
+              <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/20">
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Account Number</p>
+                  <p className="font-mono text-lg font-bold text-foreground">2062428428</p>
+                </div>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => copyToClipboard("2062428428", "Account number")}
+                  data-testid="button-copy-capitec-account"
+                >
+                  <Copy className="w-4 h-4" />
+                </Button>
+              </div>
+
+              {/* Cell Number */}
+              <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/20">
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Cell Number</p>
+                  <p className="font-mono text-lg font-bold text-foreground">0751744059</p>
+                </div>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => copyToClipboard("0751744059", "Cell number")}
+                  data-testid="button-copy-capitec-cell"
+                >
+                  <Copy className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          {/* FNB Bank */}
+          <Card className="p-6 mb-8 border-l-4 border-l-primary bg-card">
+            <h2 className="font-heading text-2xl font-bold text-primary mb-6 text-center">
+              FNB BANK
+            </h2>
+            
+            <div className="space-y-4">
+              {/* Account Number */}
+              <div className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-primary/20">
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Account Number</p>
+                  <p className="font-mono text-lg font-bold text-foreground">63076921410</p>
+                </div>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => copyToClipboard("63076921410", "Account number")}
+                  data-testid="button-copy-fnb-account"
+                >
+                  <Copy className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          {/* WhatsApp Button */}
+          <div className="text-center">
+            <Button
+              size="lg"
+              className="w-full max-w-md font-semibold gap-2"
+              onClick={() => window.open('https://wa.me/27792620133', '_blank')}
+              data-testid="button-receive-package"
+            >
+              <SiWhatsapp className="w-5 h-5" />
+              RECEIVE PACKAGE
+            </Button>
+            <p className="text-xs text-muted-foreground mt-3">
+              Click above to contact us on WhatsApp after making payment
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
