@@ -43,10 +43,10 @@ export default function InternationalPayment() {
             </p>
           </div>
 
-          {/* USDT (TRON20) */}
+          {/* USDT */}
           <Card className="p-6 mb-6 border-l-4 border-l-blue-500 bg-card">
             <h2 className="font-heading text-2xl font-bold text-blue-500 mb-6 text-center">
-              USDT (TRON20)
+              USDT
             </h2>
             
             <div className="space-y-4">
