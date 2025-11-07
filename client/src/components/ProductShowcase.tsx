@@ -129,8 +129,8 @@ export default function ProductShowcase() {
       // First box (Local) -> Navigate to local payment page
       setLocation('/local-payment');
     } else {
-      // Second box (International) -> Open Whop checkout
-      window.open("https://whop.com/checkout/plan_Absonc2Kz4ycT?d2c=true", '_blank');
+      // Second box (International) -> Navigate to international payment page
+      setLocation('/international-payment');
     }
   };
 
