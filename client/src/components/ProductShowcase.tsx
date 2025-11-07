@@ -291,15 +291,12 @@ export default function ProductShowcase() {
                         ? 'bg-blue-500/5 border border-blue-500/20' 
                         : 'bg-primary/5 border border-primary/20'
                     } rounded-lg`}>
-                      <div className="flex items-center gap-2 mb-1">
+                      <div className="flex items-center gap-2 justify-center">
                         <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
                         <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
-                          Have a Promo Code?
+                          CURRENT SPECIAL BELOW
                         </span>
                       </div>
-                      <p className={`text-xs ${product.borderColor === 'blue' ? 'text-blue-500/80' : 'text-primary/80'} font-semibold uppercase tracking-wide`}>
-                        ENTER PROMO CODE TO GET DISCOUNT
-                      </p>
                     </div>
 
                     {/* Price Display */}
