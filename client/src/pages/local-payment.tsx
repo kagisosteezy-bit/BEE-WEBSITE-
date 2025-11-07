@@ -84,8 +84,8 @@ export default function LocalPayment() {
 
               {/* Payment Proof Note */}
               <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/30">
-                <p className="text-sm font-semibold text-white text-center">
-                  PLEASE MAKE SURE YOU SEND PROOF OF PAYMENT AFTER PAYING SO I CAN ADD U IMMEDIATELY
+                <p className="text-xs text-muted-foreground text-center">
+                  PLEASE MAKE SURE YOU SEND PROOF OF PAYMENT AFTER PURCHASE SO WE CAN ADD U IMMEDIATELY
                 </p>
               </div>
             </div>
@@ -116,8 +116,8 @@ export default function LocalPayment() {
 
               {/* Payment Proof Note */}
               <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/30">
-                <p className="text-sm font-semibold text-white text-center">
-                  PLEASE MAKE SURE YOU SEND PROOF OF PAYMENT AFTER PAYING SO I CAN ADD U IMMEDIATELY
+                <p className="text-xs text-muted-foreground text-center">
+                  PLEASE MAKE SURE YOU SEND PROOF OF PAYMENT AFTER PURCHASE SO WE CAN ADD U IMMEDIATELY
                 </p>
               </div>
             </div>
