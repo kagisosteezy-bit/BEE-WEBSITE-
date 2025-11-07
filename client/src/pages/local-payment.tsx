@@ -81,6 +81,13 @@ export default function LocalPayment() {
                   <Copy className="w-4 h-4" />
                 </Button>
               </div>
+
+              {/* Payment Proof Note */}
+              <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/30">
+                <p className="text-sm font-semibold text-white text-center">
+                  PLEASE MAKE SURE YOU SEND PROOF OF PAYMENT AFTER PAYING SO I CAN ADD U IMMEDIATELY
+                </p>
+              </div>
             </div>
           </Card>
 
@@ -106,6 +113,13 @@ export default function LocalPayment() {
                   <Copy className="w-4 h-4" />
                 </Button>
               </div>
+
+              {/* Payment Proof Note */}
+              <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/30">
+                <p className="text-sm font-semibold text-white text-center">
+                  PLEASE MAKE SURE YOU SEND PROOF OF PAYMENT AFTER PAYING SO I CAN ADD U IMMEDIATELY
+                </p>
+              </div>
             </div>
           </Card>
 
@@ -120,8 +134,8 @@ export default function LocalPayment() {
               <SiWhatsapp className="w-5 h-5" />
               RECEIVE PACKAGE
             </Button>
-            <p className="text-xs text-muted-foreground mt-3">
-              Click above to contact us on WhatsApp after making payment
+            <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto">
+              Click above to contact us on WhatsApp after making payment With Proof Of Payment (We Accept PDFs / ScreenShot)
             </p>
           </div>
         </div>
