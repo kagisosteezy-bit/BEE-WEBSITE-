@@ -79,7 +79,7 @@ export default function InternationalPayment() {
           </Card>
 
           {/* BITCOIN */}
-          <Card className="p-6 mb-8 border-l-4 border-l-blue-500 bg-card">
+          <Card className="p-6 mb-6 border-l-4 border-l-blue-500 bg-card">
             <h2 className="font-heading text-2xl font-bold text-blue-500 mb-6 text-center">
               BITCOIN
             </h2>
@@ -98,6 +98,46 @@ export default function InternationalPayment() {
                   variant="outline"
                   onClick={() => copyToClipboard("1DDYG6bAnwx7Aqty6tCfrj9uB6Hp9apBh9", "Bitcoin address")}
                   data-testid="button-copy-bitcoin-address"
+                  className="flex-shrink-0"
+                >
+                  <Copy className="w-4 h-4" />
+                </Button>
+              </div>
+
+              {/* Payment Proof Note */}
+              <div className="mt-4 p-4 bg-blue-500/10 rounded-lg border border-blue-500/30">
+                <p className="text-xs text-muted-foreground text-center">
+                  PLEASE MAKE SURE YOU SEND PROOF OF PAYMENT AFTER PURCHASE SO WE CAN ADD U IMMEDIATELY
+                </p>
+              </div>
+            </div>
+          </Card>
+
+          {/* PAYPAL */}
+          <Card className="p-6 mb-8 border-l-4 border-l-blue-500 bg-card">
+            <h2 className="font-heading text-2xl font-bold text-blue-500 mb-6 text-center">
+              PAYPAL
+            </h2>
+            
+            <div className="space-y-4">
+              {/* PayPal Link */}
+              <div className="flex items-center justify-between p-4 bg-blue-500/5 rounded-lg border border-blue-500/20">
+                <div className="flex-1 mr-4">
+                  <p className="text-xs text-muted-foreground mb-1">PayPal Link</p>
+                  <a 
+                    href="http://paypal.me/KagisoMabula" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="font-mono text-sm font-bold text-blue-500 hover:underline break-all"
+                  >
+                    paypal.me/KagisoMabula
+                  </a>
+                </div>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => copyToClipboard("http://paypal.me/KagisoMabula", "PayPal link")}
+                  data-testid="button-copy-paypal-link"
                   className="flex-shrink-0"
                 >
                   <Copy className="w-4 h-4" />
