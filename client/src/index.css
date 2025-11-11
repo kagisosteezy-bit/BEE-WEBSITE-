@@ -387,6 +387,15 @@
   }
 }
 
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
 .animate-scan {
   animation: scan 3s linear infinite;
 }
@@ -413,4 +422,8 @@
 
 .animate-float-particle-slow {
   animation: float-particle-slow 6s ease-in-out infinite 1s;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
 }
