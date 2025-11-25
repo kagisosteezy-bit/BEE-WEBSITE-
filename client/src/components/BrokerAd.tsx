@@ -24,7 +24,7 @@ export default function BrokerAd() {
           
           {/* Badge - Positioned on top center */}
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-3 py-1.5 rounded-md text-xs font-bold shadow-lg whitespace-nowrap border-2 border-background">
-            RECOMMENDED BROKER
+            BROKER I USE
           </div>
         </div>
       </div>
