@@ -159,7 +159,7 @@ export default function ProductShowcase() {
                   product.borderColor === 'blue' 
                     ? 'border-l-blue-500' 
                     : product.borderColor === 'lime'
-                    ? 'border-l-lime-500'
+                    ? 'border-l-lime-300'
                     : 'border-l-primary'
                 } bg-card transition-all duration-300 hover-elevate`}
                 data-testid={`card-product-${index}`}
@@ -167,12 +167,12 @@ export default function ProductShowcase() {
                   boxShadow: product.borderColor === 'blue' 
                     ? '0 0 20px rgba(59, 130, 246, 0.2)' 
                     : product.borderColor === 'lime'
-                    ? '0 0 20px rgba(132, 204, 22, 0.2)'
+                    ? '0 0 20px rgba(163, 230, 53, 0.3)'
                     : '0 0 20px rgba(234, 179, 8, 0.1)',
                   borderImage: product.borderColor === 'blue' 
                     ? 'linear-gradient(to bottom, #3b82f6, #1d4ed8) 1' 
                     : product.borderColor === 'lime'
-                    ? 'linear-gradient(to bottom, #84cc16, #65a30d) 1'
+                    ? 'linear-gradient(to bottom, #a3e635, #84cc16) 1'
                     : undefined
                 }}
               >
@@ -182,18 +182,18 @@ export default function ProductShowcase() {
                     product.borderColor === 'blue' 
                       ? 'bg-blue-500/10 border border-blue-500/30' 
                       : product.borderColor === 'lime'
-                      ? 'bg-lime-500/10 border border-lime-500/30'
+                      ? 'bg-lime-400/10 border border-lime-400/30'
                       : 'bg-primary/10 border border-primary/30'
                   } flex items-center justify-center`}>
-                    <Icon className={`w-8 h-8 ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`} />
+                    <Icon className={`w-8 h-8 ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`} />
                   </div>
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'} mb-1`}>
+                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'} mb-1`}>
                       {product.title}
                     </h3>
-                    <p className={`font-heading text-sm font-bold ${product.borderColor === 'blue' ? 'text-blue-400' : product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary/80'} mb-2 uppercase tracking-wide`}>
+                    <p className={`font-heading text-sm font-bold ${product.borderColor === 'blue' ? 'text-blue-400' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary/80'} mb-2 uppercase tracking-wide`}>
                       {product.subtitle}
                     </p>
                     <p className="text-muted-foreground">
@@ -213,7 +213,7 @@ export default function ProductShowcase() {
 
                   {/* Bot Features Heading */}
                   <div>
-                    <h4 className={`font-heading text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'} mb-4`}>
+                    <h4 className={`font-heading text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'} mb-4`}>
                       BOT FEATURES
                     </h4>
                   </div>
@@ -222,47 +222,47 @@ export default function ProductShowcase() {
                   <ul className="space-y-3">
                     {product.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <CheckCircle2 className={`w-5 h-5 ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'} mt-0.5 flex-shrink-0`} />
+                        <CheckCircle2 className={`w-5 h-5 ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'} mt-0.5 flex-shrink-0`} />
                         <span className="text-foreground">{feature}</span>
                       </li>
                     ))}
                   </ul>
 
                   {/* Price & Get Started */}
-                  <div className={`pt-4 border-t ${product.borderColor === 'blue' ? 'border-blue-500/20' : product.borderColor === 'lime' ? 'border-lime-500/20' : 'border-primary/20'}`}>
+                  <div className={`pt-4 border-t ${product.borderColor === 'blue' ? 'border-blue-500/20' : product.borderColor === 'lime' ? 'border-lime-400/20' : 'border-primary/20'}`}>
                     {/* Cyber Monday Special Section */}
                     <div className={`mb-6 p-4 ${
                       product.borderColor === 'blue' 
                         ? 'bg-blue-500/5 border border-blue-500/20' 
                         : product.borderColor === 'lime'
-                        ? 'bg-lime-500/5 border border-lime-500/20'
+                        ? 'bg-lime-400/5 border border-lime-400/20'
                         : 'bg-primary/5 border border-primary/20'
                     } rounded-lg`}>
                       <div className="flex items-center gap-2 justify-center mb-3">
-                        <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`} />
-                        <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'} uppercase tracking-wide`}>
+                        <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`} />
+                        <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'} uppercase tracking-wide`}>
                           CYBER MONDAY SPECIAL
                         </span>
                       </div>
                       {/* Countdown Timer */}
                       {!timeLeft.expired ? (
                         <div className="flex items-center justify-center gap-2">
-                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'lime' ? 'bg-lime-500/10' : 'bg-primary/10'}`}>
-                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`}>
+                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'lime' ? 'bg-lime-400/10' : 'bg-primary/10'}`}>
+                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`}>
                               {String(timeLeft.hours).padStart(2, '0')}
                             </span>
                             <p className="text-xs text-muted-foreground">HRS</p>
                           </div>
-                          <span className={`text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`}>:</span>
-                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'lime' ? 'bg-lime-500/10' : 'bg-primary/10'}`}>
-                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`}>
+                          <span className={`text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`}>:</span>
+                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'lime' ? 'bg-lime-400/10' : 'bg-primary/10'}`}>
+                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`}>
                               {String(timeLeft.minutes).padStart(2, '0')}
                             </span>
                             <p className="text-xs text-muted-foreground">MIN</p>
                           </div>
-                          <span className={`text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`}>:</span>
-                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'lime' ? 'bg-lime-500/10' : 'bg-primary/10'}`}>
-                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`}>
+                          <span className={`text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`}>:</span>
+                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'lime' ? 'bg-lime-400/10' : 'bg-primary/10'}`}>
+                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`}>
                               {String(timeLeft.seconds).padStart(2, '0')}
                             </span>
                             <p className="text-xs text-muted-foreground">SEC</p>
@@ -288,10 +288,10 @@ export default function ProductShowcase() {
                       <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">{isPromoApplied[index] ? "Discount Price:" : product.priceLabel}</span>
                         <div className="flex items-baseline gap-1">
-                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`}>
+                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`}>
                             {isPromoApplied[index] ? product.discountPrice : product.price}
                           </span>
-                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-500' : 'text-primary'}`}>
+                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary'}`}>
                             {product.period}
                           </span>
                         </div>
@@ -304,11 +304,11 @@ export default function ProductShowcase() {
                         </div>
                       )}
                     </div>
-                    <p className={`text-xs font-semibold text-center mb-3 uppercase tracking-wide ${product.borderColor === 'blue' ? 'text-blue-500/80' : product.borderColor === 'lime' ? 'text-lime-500/80' : 'text-primary/80'}`}>
+                    <p className={`text-xs font-semibold text-center mb-3 uppercase tracking-wide ${product.borderColor === 'blue' ? 'text-blue-500/80' : product.borderColor === 'lime' ? 'text-lime-300/80' : 'text-primary/80'}`}>
                       ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
                     </p>
                     <Button 
-                      className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-500 hover:bg-lime-600' : product.borderColor === 'blue' ? 'bg-blue-500 hover:bg-blue-600' : ''}`}
+                      className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-400 hover:bg-lime-500 text-black' : product.borderColor === 'blue' ? 'bg-blue-500 hover:bg-blue-600' : ''}`}
                       onClick={() => handleGetStarted(index)}
                       data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
                     >
