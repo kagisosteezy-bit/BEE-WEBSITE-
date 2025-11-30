@@ -52,10 +52,10 @@ export default function ProductShowcase() {
     }
   ];
 
-  // Countdown Timer - Ends December 1, 2025 at midnight in South African Time (SAST - UTC+2)
+  // Countdown Timer - Ends December 2, 2025 at midnight in South African Time (SAST - UTC+2)
   const calculateTimeLeft = () => {
-    // Target: December 1, 2025 00:00:00 SAST (midnight)
-    const targetDate = new Date('2025-12-01T00:00:00+02:00');
+    // Target: December 2, 2025 00:00:00 SAST (midnight)
+    const targetDate = new Date('2025-12-02T00:00:00+02:00');
     
     // Current time in South African Time (SAST - UTC+2)
     const now = new Date();
