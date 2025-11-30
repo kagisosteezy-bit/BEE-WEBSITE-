@@ -14,7 +14,7 @@ export default function ProductShowcase() {
       icon: Laptop,
       title: "PC Bot",
       subtitle: "LOCAL CLIENTS",
-      priceLabel: "Black Friday Price:",
+      priceLabel: "Cyber Monday Price:",
       price: "1500 ZAR",
       discountPrice: "1500 ZAR",
       savings: "0 ZAR",
@@ -34,7 +34,7 @@ export default function ProductShowcase() {
       icon: Laptop,
       title: "PC Bot",
       subtitle: "INTERNATIONAL CLIENTS",
-      priceLabel: "Black Friday Price:",
+      priceLabel: "Cyber Monday Price:",
       price: "$145 USD",
       discountPrice: "$145 USD",
       savings: "$0 USD",
@@ -52,10 +52,10 @@ export default function ProductShowcase() {
     }
   ];
 
-  // Countdown Timer - Ends November 4, 2025 in South African Time (SAST - UTC+2)
+  // Countdown Timer - Ends December 1, 2025 at midnight in South African Time (SAST - UTC+2)
   const calculateTimeLeft = () => {
-    // Target: November 4, 2025 23:59:59 SAST
-    const targetDate = new Date('2025-11-04T23:59:59+02:00');
+    // Target: December 1, 2025 00:00:00 SAST (midnight)
+    const targetDate = new Date('2025-12-01T00:00:00+02:00');
     
     // Current time in South African Time (SAST - UTC+2)
     const now = new Date();
@@ -68,14 +68,17 @@ export default function ProductShowcase() {
     
     // If countdown is finished, show zeros
     if (difference <= 0) {
-      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+      return { hours: 0, minutes: 0, seconds: 0, expired: true };
     }
     
+    // Calculate total hours remaining
+    const totalHours = Math.floor(difference / (1000 * 60 * 60));
+    
     return {
-      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      hours: totalHours,
       minutes: Math.floor((difference / 1000 / 60) % 60),
-      seconds: Math.floor((difference / 1000) % 60)
+      seconds: Math.floor((difference / 1000) % 60),
+      expired: false
     };
   };
 
@@ -227,7 +230,7 @@ export default function ProductShowcase() {
 
                   {/* Price & Get Started */}
                   <div className={`pt-4 border-t ${product.borderColor === 'blue' ? 'border-blue-500/20' : product.borderColor === 'pink' ? 'border-pink-500/20' : 'border-primary/20'}`}>
-                    {/* Promo Code Section */}
+                    {/* Cyber Monday Special Section */}
                     <div className={`mb-6 p-4 ${
                       product.borderColor === 'blue' 
                         ? 'bg-blue-500/5 border border-blue-500/20' 
@@ -235,12 +238,39 @@ export default function ProductShowcase() {
                         ? 'bg-pink-500/5 border border-pink-500/20'
                         : 'bg-primary/5 border border-primary/20'
                     } rounded-lg`}>
-                      <div className="flex items-center gap-2 justify-center">
+                      <div className="flex items-center gap-2 justify-center mb-3">
                         <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'pink' ? 'text-pink-500' : 'text-primary'}`} />
                         <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'pink' ? 'text-pink-500' : 'text-primary'} uppercase tracking-wide`}>
-                          BLACK FRIDAY SPECIAL
+                          CYBER MONDAY SPECIAL
                         </span>
                       </div>
+                      {/* Countdown Timer */}
+                      {!timeLeft.expired ? (
+                        <div className="flex items-center justify-center gap-2">
+                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'pink' ? 'bg-pink-500/10' : 'bg-primary/10'}`}>
+                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'pink' ? 'text-pink-500' : 'text-primary'}`}>
+                              {String(timeLeft.hours).padStart(2, '0')}
+                            </span>
+                            <p className="text-xs text-muted-foreground">HRS</p>
+                          </div>
+                          <span className={`text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'pink' ? 'text-pink-500' : 'text-primary'}`}>:</span>
+                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'pink' ? 'bg-pink-500/10' : 'bg-primary/10'}`}>
+                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'pink' ? 'text-pink-500' : 'text-primary'}`}>
+                              {String(timeLeft.minutes).padStart(2, '0')}
+                            </span>
+                            <p className="text-xs text-muted-foreground">MIN</p>
+                          </div>
+                          <span className={`text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'pink' ? 'text-pink-500' : 'text-primary'}`}>:</span>
+                          <div className={`text-center px-3 py-2 rounded-md ${product.borderColor === 'blue' ? 'bg-blue-500/10' : product.borderColor === 'pink' ? 'bg-pink-500/10' : 'bg-primary/10'}`}>
+                            <span className={`font-display text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : product.borderColor === 'pink' ? 'text-pink-500' : 'text-primary'}`}>
+                              {String(timeLeft.seconds).padStart(2, '0')}
+                            </span>
+                            <p className="text-xs text-muted-foreground">SEC</p>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-center text-muted-foreground text-sm">Special has ended</p>
+                      )}
                     </div>
 
                     {/* Price Display */}
