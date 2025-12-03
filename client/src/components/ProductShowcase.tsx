@@ -39,7 +39,7 @@ export default function ProductShowcase() {
       discountPrice: "$250 USD",
       savings: "$0 USD",
       period: "ONCE-OFF",
-      borderColor: "blue",
+      borderColor: "lime",
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "ADVANCED TRADINGBOT STRATEGY",
@@ -153,36 +153,36 @@ export default function ProductShowcase() {
               <Card 
                 key={index}
                 className={`p-8 border-l-4 ${
-                  product.borderColor === 'blue' 
-                    ? 'border-l-blue-500' 
+                  product.borderColor === 'lime' 
+                    ? 'border-l-lime-400' 
                     : 'border-l-primary'
                 } bg-card transition-all duration-300 hover-elevate`}
                 data-testid={`card-product-${index}`}
                 style={{ 
-                  boxShadow: product.borderColor === 'blue' 
-                    ? '0 0 20px rgba(59, 130, 246, 0.2)' 
+                  boxShadow: product.borderColor === 'lime' 
+                    ? '0 0 20px rgba(163, 230, 53, 0.3)' 
                     : '0 0 20px rgba(234, 179, 8, 0.1)',
-                  borderImage: product.borderColor === 'blue' 
-                    ? 'linear-gradient(to bottom, #3b82f6, #1d4ed8) 1' 
+                  borderImage: product.borderColor === 'lime' 
+                    ? 'linear-gradient(to bottom, #a3e635, #65a30d) 1' 
                     : undefined
                 }}
               >
                 <div className="space-y-6">
                   {/* Icon */}
                   <div className={`w-16 h-16 rounded-lg ${
-                    product.borderColor === 'blue' 
-                      ? 'bg-blue-500/10 border border-blue-500/30' 
+                    product.borderColor === 'lime' 
+                      ? 'bg-lime-400/10 border border-lime-400/30' 
                       : 'bg-primary/10 border border-primary/30'
                   } flex items-center justify-center`}>
-                    <Icon className={`w-8 h-8 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
+                    <Icon className={`w-8 h-8 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`} />
                   </div>
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mb-1`}>
+                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} mb-1`}>
                       {product.title}
                     </h3>
-                    <p className={`font-heading text-sm font-bold ${product.borderColor === 'blue' ? 'text-blue-400' : 'text-primary/80'} mb-2 uppercase tracking-wide`}>
+                    <p className={`font-heading text-sm font-bold ${product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary/80'} mb-2 uppercase tracking-wide`}>
                       {product.subtitle}
                     </p>
                     <p className="text-muted-foreground">
@@ -202,7 +202,7 @@ export default function ProductShowcase() {
 
                   {/* Bot Features Heading */}
                   <div>
-                    <h4 className={`font-heading text-xl font-bold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mb-4`}>
+                    <h4 className={`font-heading text-xl font-bold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} mb-4`}>
                       BOT FEATURES
                     </h4>
                   </div>
@@ -211,7 +211,7 @@ export default function ProductShowcase() {
                   <ul className="space-y-3">
                     {product.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <CheckCircle2 className={`w-5 h-5 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} mt-0.5 flex-shrink-0`} />
+                        <CheckCircle2 className={`w-5 h-5 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} mt-0.5 flex-shrink-0`} />
                         <span className="text-foreground">{feature}</span>
                       </li>
                     ))}
@@ -221,13 +221,13 @@ export default function ProductShowcase() {
                   <div className="pt-4 border-t border-primary/20">
                     {/* Promo Code Section */}
                     <div className={`mb-6 p-4 ${
-                      product.borderColor === 'blue' 
-                        ? 'bg-blue-500/5 border border-blue-500/20' 
+                      product.borderColor === 'lime' 
+                        ? 'bg-lime-400/5 border border-lime-400/20' 
                         : 'bg-primary/5 border border-primary/20'
                     } rounded-lg`}>
                       <div className="flex items-center gap-2 justify-center">
-                        <Tag className={`w-4 h-4 ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`} />
-                        <span className={`text-sm font-semibold ${product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'} uppercase tracking-wide`}>
+                        <Tag className={`w-4 h-4 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`} />
+                        <span className={`text-sm font-semibold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} uppercase tracking-wide`}>
                           CURRENT SPECIAL BELOW
                         </span>
                       </div>
@@ -248,10 +248,10 @@ export default function ProductShowcase() {
                       <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">{isPromoApplied[index] ? "Discount Price:" : product.priceLabel}</span>
                         <div className="flex items-baseline gap-1">
-                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`}>
+                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
                             {isPromoApplied[index] ? product.discountPrice : product.price}
                           </span>
-                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'blue' ? 'text-blue-500' : 'text-primary'}`}>
+                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
                             {product.period}
                           </span>
                         </div>
