@@ -264,11 +264,11 @@ export default function ProductShowcase() {
                         </div>
                       )}
                     </div>
-                    <p className="text-xs text-primary/80 font-semibold text-center mb-3 uppercase tracking-wide">
+                    <p className={`text-xs font-semibold text-center mb-3 uppercase tracking-wide ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary/80'}`}>
                       ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
                     </p>
                     <Button 
-                      className="w-full font-semibold"
+                      className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-500 hover:bg-lime-600 text-black' : ''}`}
                       onClick={() => handleGetStarted(index)}
                       data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
                     >
