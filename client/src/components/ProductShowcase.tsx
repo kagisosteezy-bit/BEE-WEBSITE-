@@ -16,10 +16,11 @@ export default function ProductShowcase() {
       subtitle: "LOCAL CLIENTS",
       priceLabel: "Local Price:",
       price: "1500 ZAR",
+      originalPrice: "5000 ZAR",
       discountPrice: "1500 ZAR",
-      savings: "0 ZAR",
+      savings: "3500 ZAR",
       period: "ONCE-OFF",
-      borderColor: "primary",
+      borderColor: "lime",
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "ADVANCED TRADINGBOT STRATEGY",
@@ -36,10 +37,11 @@ export default function ProductShowcase() {
       subtitle: "INTERNATIONAL CLIENTS",
       priceLabel: "International Price:",
       price: "$125 USD",
+      originalPrice: "$365 USD",
       discountPrice: "$125 USD",
-      savings: "$0 USD",
+      savings: "$240 USD",
       period: "ONCE-OFF",
-      borderColor: "lime",
+      borderColor: "primary",
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "ADVANCED TRADINGBOT STRATEGY",
@@ -235,34 +237,25 @@ export default function ProductShowcase() {
 
                     {/* Price Display */}
                     <div className="space-y-2 mb-3">
-                      {isPromoApplied[index] && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-muted-foreground text-sm line-through">Original Price:</span>
-                          <div className="flex items-baseline gap-1">
-                            <span className="font-display text-lg font-bold text-muted-foreground line-through">
-                              {product.price}
-                            </span>
-                          </div>
-                        </div>
-                      )}
                       <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">{isPromoApplied[index] ? "Discount Price:" : product.priceLabel}</span>
+                        <span className="text-muted-foreground text-sm">Original Price:</span>
                         <div className="flex items-baseline gap-1">
-                          <span className={`font-display text-2xl font-bold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
-                            {isPromoApplied[index] ? product.discountPrice : product.price}
+                          <span className="font-display text-lg font-bold text-muted-foreground line-through decoration-red-500 decoration-2">
+                            {product.originalPrice}
                           </span>
-                          <span className={`text-sm font-semibold ${isPromoApplied[index] ? 'text-green-500' : product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground text-sm">{product.priceLabel}</span>
+                        <div className="flex items-baseline gap-1">
+                          <span className={`font-display text-2xl font-bold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
+                            {product.price}
+                          </span>
+                          <span className={`text-sm font-semibold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
                             {product.period}
                           </span>
                         </div>
                       </div>
-                      {isPromoApplied[index] && (
-                        <div className="text-center">
-                          <Badge className="bg-green-500/20 text-green-500 border-green-500/30 font-semibold">
-                            You Save {product.savings} (50% OFF)
-                          </Badge>
-                        </div>
-                      )}
                     </div>
                     <p className={`text-xs font-semibold text-center mb-3 uppercase tracking-wide ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary/80'}`}>
                       ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
