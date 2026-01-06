@@ -28,8 +28,7 @@ export default function ProductShowcase() {
         "WORKS ON CURRENCIES & INDICES",
         "WORKS ON FOREX & CRYPTO",
         "WORKS ON MT4 & MT5 PLATFORMS",
-        "FEATURES LATEST PLUG & PLAY",
-        "MINIMUM DEPOSITS FOR BOT DEPENDS ON YOUR BROKERS MINIMUM DEPOSIT"
+        "FEATURES LATEST PLUG & PLAY"
       ]
     },
     {
@@ -50,8 +49,7 @@ export default function ProductShowcase() {
         "WORKS ON CURRENCIES & INDICES",
         "WORKS ON FOREX & CRYPTO",
         "WORKS ON MT4 & MT5 PLATFORMS",
-        "FEATURES LATEST PLUG & PLAY",
-        "MINIMUM DEPOSITS FOR BOT DEPENDS ON YOUR BROKERS MINIMUM DEPOSIT"
+        "FEATURES LATEST PLUG & PLAY"
       ]
     }
   ];
