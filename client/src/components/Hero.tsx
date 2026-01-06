@@ -75,7 +75,7 @@ export default function Hero() {
               Next-Gen Automated Trading
             </p>
             <p className="text-lg text-muted-foreground">
-              Harness the power of AI to dominate the markets 24/7 with our cutting-edge mobile and desktop trading bots
+              Harness the power of AI to dominate the markets 24/7 with our cutting-edge desktop trading bots
             </p>
           </div>
 
