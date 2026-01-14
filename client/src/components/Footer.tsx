@@ -69,10 +69,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-primary/20 flex flex-col md:flex-row justify-center items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            © 2025 BumbleBee CeeS. All rights reserved.
+        <div className="pt-8 border-t border-primary/20">
+          <p className="text-muted-foreground text-sm max-w-4xl mx-auto mb-6 italic leading-relaxed text-center">
+            <span className="font-bold text-primary not-italic">Disclaimer :</span><br />
+            Forex trading provides access to global financial markets and potential opportunities. As with any form of trading, there is an element of risk, and results can vary depending on market conditions and individual decisions. We encourage traders to stay informed, manage risk carefully, and trade at a level that suits their experience. Past performance does not guarantee future results.
           </p>
+          <div className="flex flex-col md:flex-row justify-center items-center gap-4">
+            <p className="text-muted-foreground text-sm">
+              © 2025 BumbleBee CeeS. All rights reserved.
+            </p>
+          </div>
         </div>
       </div>
 
