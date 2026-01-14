@@ -107,8 +107,8 @@ export default function ProductShowcase() {
   };
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-  const [promoCodes, setPromoCodes] = useState<string[]>(["", ""]);
-  const [isPromoApplied, setIsPromoApplied] = useState<boolean[]>([false, false]);
+  const [promoCodes, setPromoCodes] = useState<string[]>(["", "", ""]);
+  const [isPromoApplied, setIsPromoApplied] = useState<boolean[]>([false, false, false]);
   const { toast } = useToast();
   const [, setLocation] = useLocation();
 
@@ -260,7 +260,7 @@ export default function ProductShowcase() {
                     {/* Price Display */}
                     <div className="space-y-2 mb-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">Original Price:</span>
+                        <span className="text-muted-foreground text-sm">LOCAL CLIENTS</span>
                         <div className="flex items-baseline gap-1">
                           <span className="font-display text-lg font-bold text-muted-foreground line-through decoration-red-500 decoration-2">
                             {product.originalPrice}
@@ -294,6 +294,17 @@ export default function ProductShowcase() {
               </Card>
             );
           })}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Button 
+            size="lg"
+            className="px-12 py-8 text-xl font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_30px_rgba(234,179,8,0.3)] hover-elevate active-elevate-2 group"
+            onClick={() => setLocation('/international-payment')}
+            data-testid="button-get-started-international"
+          >
+            GET STARTED {" >> "} INTERNATIONAL
+          </Button>
         </div>
       </div>
     </section>
