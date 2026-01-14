@@ -212,7 +212,9 @@ export default function ProductShowcase() {
                     {product.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3">
                         <CheckCircle2 className={`w-5 h-5 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} mt-0.5 flex-shrink-0`} />
-                        <span className="text-foreground">{feature}</span>
+                        <span className={`text-foreground ${feature.includes('CLIENT VPS REQUIRES') ? 'text-lime-400 font-bold' : ''}`}>
+                          {feature}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -232,14 +234,16 @@ export default function ProductShowcase() {
                             {index === 0 ? 'PRE-ORDER PRICE BELOW' : 'CURRENT SPECIAL BELOW'}
                           </span>
                         </div>
-                        <span className={`text-[10px] font-bold ${product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary/80'} uppercase tracking-tight`}>
-                          ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
-                        </span>
                       </div>
                     </div>
 
                     {/* Price Display */}
                     <div className="space-y-2 mb-3">
+                      {index === 1 && (
+                        <p className="text-xs font-bold text-primary text-center uppercase tracking-tight mb-2">
+                          ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
+                        </p>
+                      )}
                       <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">{product.priceLabel}</span>
                         <div className="flex items-baseline gap-1">
