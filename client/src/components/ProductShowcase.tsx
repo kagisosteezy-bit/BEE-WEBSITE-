@@ -16,12 +16,14 @@ export default function ProductShowcase() {
       title: "MOBILE VPS BOT",
       subtitle: "PRE-ORDER NOW",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "1500 ZAR",
-      originalPrice: "5000 ZAR",
-      discountPrice: "1500 ZAR",
+      price: "2600 ZAR",
+      originalPrice: "$188 USD",
+      discountPrice: "2600 ZAR",
       savings: "3500 ZAR",
-      period: "ONCE-OFF",
+      period: "",
       borderColor: "lime",
+      image: mobileVpsBotImage,
+      description: "Run MetaTrader 4 & 5 Windows on Your Phone. Trade Anywhere. Trade Anytime.",
       features: [
         "WORKS ON IOS & ANDROID WITH GOOD RAM",
         "ADVANCED TRADINGBOT STRATEGY",
@@ -38,9 +40,9 @@ export default function ProductShowcase() {
       title: "PC Bot",
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "1500 ZAR",
-      originalPrice: "5000 ZAR",
-      discountPrice: "1500 ZAR",
+      price: "$215 USD",
+      originalPrice: "$215 USD",
+      discountPrice: "$215 USD",
       savings: "3500 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
@@ -225,7 +227,7 @@ export default function ProductShowcase() {
                       <div className="flex items-center gap-2 justify-center">
                         <Tag className={`w-4 h-4 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`} />
                         <span className={`text-sm font-semibold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} uppercase tracking-wide`}>
-                          CURRENT SPECIAL BELOW
+                          {index === 0 ? 'PRE-ORDER PRICE BELOW' : 'CURRENT SPECIAL BELOW'}
                         </span>
                       </div>
                     </div>
