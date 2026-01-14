@@ -2,14 +2,37 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Laptop, CheckCircle2, Tag } from "lucide-react";
+import { Laptop, TabletSmartphone, CheckCircle2, Tag } from "lucide-react";
 import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
+import mobileVpsBotImage from "@assets/image_Pippit_202601141801_1768412402649.png";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 
 export default function ProductShowcase() {
   const products = [
+    {
+      icon: TabletSmartphone,
+      title: "MOBILE VPS BOT",
+      subtitle: "PRE-ORDER NOW",
+      priceLabel: "Pre-order Price:",
+      price: "1500 ZAR",
+      originalPrice: "5000 ZAR",
+      discountPrice: "1500 ZAR",
+      savings: "3500 ZAR",
+      period: "ONCE-OFF",
+      borderColor: "lime",
+      image: mobileVpsBotImage,
+      description: "Run MetaTrader 4 & 5 Windows on Your Phone. Trade Anywhere. Trade Anytime.",
+      features: [
+        "ADVANCED TRADINGBOT STRATEGY",
+        "WORKS ON ANY BROKER",
+        "WORKS ON CURRENCIES & INDICES",
+        "WORKS ON FOREX & CRYPTO",
+        "WORKS ON MT4 & MT5 PLATFORMS",
+        "FEATURES LATEST PLUG & PLAY"
+      ]
+    },
     {
       icon: Laptop,
       title: "PC Bot",
@@ -21,6 +44,7 @@ export default function ProductShowcase() {
       savings: "3500 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
+      image: pcBotImage,
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "ADVANCED TRADINGBOT STRATEGY",
@@ -42,6 +66,7 @@ export default function ProductShowcase() {
       savings: "$240 USD",
       period: "ONCE-OFF",
       borderColor: "primary",
+      image: pcBotImage,
       description: "Professional-grade trading bot for desktop power users",
       features: [
         "ADVANCED TRADINGBOT STRATEGY",
@@ -127,11 +152,11 @@ export default function ProductShowcase() {
   };
 
   const handleGetStarted = (productIndex: number) => {
-    if (productIndex === 0) {
-      // First box (Local) -> Navigate to local payment page
+    if (productIndex === 0 || productIndex === 1) {
+      // First box (Mobile VPS) or Second box (Local) -> Navigate to local payment page
       setLocation('/local-payment');
     } else {
-      // Second box (International) -> Navigate to international payment page
+      // Third box (International) -> Navigate to international payment page
       setLocation('/international-payment');
     }
   };
@@ -148,7 +173,7 @@ export default function ProductShowcase() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {products.map((product, index) => {
             const Icon = product.icon;
             return (
@@ -181,7 +206,7 @@ export default function ProductShowcase() {
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} mb-1`}>
+                    <h3 className={`font-heading text-2xl font-bold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} mb-1 uppercase`}>
                       {product.title}
                     </h3>
                     <p className={`font-heading text-sm font-bold ${product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary/80'} mb-2 uppercase tracking-wide`}>
@@ -192,13 +217,13 @@ export default function ProductShowcase() {
                     </p>
                   </div>
 
-                  {/* PC Bot Image */}
+                  {/* Product Image */}
                   <div className="w-full">
                     <img 
-                      src={pcBotImage} 
-                      alt="BumbleBee CeeS PC Automation" 
+                      src={product.image} 
+                      alt={`BumbleBee CeeS ${product.title}`} 
                       className="w-full h-auto rounded-md"
-                      data-testid="img-pc-bot"
+                      data-testid={`img-product-${index}`}
                     />
                   </div>
 
