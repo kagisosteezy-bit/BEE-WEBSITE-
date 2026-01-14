@@ -15,7 +15,7 @@ export default function ProductShowcase() {
       icon: TabletSmartphone,
       title: "MOBILE VPS BOT",
       subtitle: "PRE-ORDER NOW",
-      priceLabel: "Pre-order Price:",
+      priceLabel: "INTERNATIONAL PRICE:",
       price: "1500 ZAR",
       originalPrice: "5000 ZAR",
       discountPrice: "1500 ZAR",
@@ -37,35 +37,13 @@ export default function ProductShowcase() {
       icon: Laptop,
       title: "PC Bot",
       subtitle: "LOCAL CLIENTS",
-      priceLabel: "Local Price:",
+      priceLabel: "INTERNATIONAL PRICE:",
       price: "1500 ZAR",
       originalPrice: "5000 ZAR",
       discountPrice: "1500 ZAR",
       savings: "3500 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
-      image: pcBotImage,
-      description: "Professional-grade trading bot for desktop power users",
-      features: [
-        "ADVANCED TRADINGBOT STRATEGY",
-        "WORKS ON ANY BROKER",
-        "WORKS ON CURRENCIES & INDICES",
-        "WORKS ON FOREX & CRYPTO",
-        "WORKS ON MT4 & MT5 PLATFORMS",
-        "FEATURES LATEST PLUG & PLAY"
-      ]
-    },
-    {
-      icon: Laptop,
-      title: "PC Bot",
-      subtitle: "INTERNATIONAL CLIENTS",
-      priceLabel: "International Price:",
-      price: "$125 USD",
-      originalPrice: "$365 USD",
-      discountPrice: "$125 USD",
-      savings: "$240 USD",
-      period: "ONCE-OFF",
-      borderColor: "yellow",
       image: pcBotImage,
       description: "Professional-grade trading bot for desktop power users",
       features: [
@@ -152,13 +130,8 @@ export default function ProductShowcase() {
   };
 
   const handleGetStarted = (productIndex: number) => {
-    if (productIndex === 0 || productIndex === 1) {
-      // First box (Mobile VPS) or Second box (Local) -> Navigate to local payment page
-      setLocation('/local-payment');
-    } else {
-      // Third box (International) -> Navigate to international payment page
-      setLocation('/international-payment');
-    }
+    // Both boxes now navigate to local-payment
+    setLocation('/local-payment');
   };
 
   return (
@@ -170,7 +143,7 @@ export default function ProductShowcase() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {products.map((product, index) => {
             const Icon = product.icon;
             return (
@@ -260,9 +233,9 @@ export default function ProductShowcase() {
                     {/* Price Display */}
                     <div className="space-y-2 mb-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">LOCAL CLIENTS</span>
+                        <span className="text-muted-foreground text-sm">LOCAL PRICE :</span>
                         <div className="flex items-baseline gap-1">
-                          <span className="font-display text-lg font-bold text-muted-foreground line-through decoration-red-500 decoration-2">
+                          <span className="font-display text-lg font-bold text-muted-foreground decoration-2">
                             {product.originalPrice}
                           </span>
                         </div>
@@ -282,29 +255,28 @@ export default function ProductShowcase() {
                     <p className={`text-xs font-semibold text-center mb-3 uppercase tracking-wide ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary/80'}`}>
                       ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
                     </p>
-                    <Button 
-                      className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-500 hover:bg-lime-600 text-black' : 'bg-primary hover:bg-primary/90 text-primary-foreground'}`}
-                      onClick={() => handleGetStarted(index)}
-                      data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
-                    >
-                      Get Started
-                    </Button>
+                    <div className="space-y-3">
+                      <Button 
+                        className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-500 hover:bg-lime-600 text-black' : 'bg-primary hover:bg-primary/90 text-primary-foreground'}`}
+                        onClick={() => handleGetStarted(index)}
+                        data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        Get Started
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="w-full font-bold border-primary text-primary hover:bg-primary/10"
+                        onClick={() => setLocation('/international-payment')}
+                        data-testid={`button-get-started-international-${index}`}
+                      >
+                        GET STARTED {" >> "} INTERNATIONAL
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </Card>
             );
           })}
-        </div>
-
-        <div className="mt-12 flex justify-center">
-          <Button 
-            size="lg"
-            className="px-12 py-8 text-xl font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_30px_rgba(234,179,8,0.3)] hover-elevate active-elevate-2 group"
-            onClick={() => setLocation('/international-payment')}
-            data-testid="button-get-started-international"
-          >
-            GET STARTED {" >> "} INTERNATIONAL
-          </Button>
         </div>
       </div>
     </section>
