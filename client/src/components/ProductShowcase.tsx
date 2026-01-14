@@ -65,7 +65,7 @@ export default function ProductShowcase() {
       discountPrice: "$125 USD",
       savings: "$240 USD",
       period: "ONCE-OFF",
-      borderColor: "primary",
+      borderColor: "yellow",
       image: pcBotImage,
       description: "Professional-grade trading bot for desktop power users",
       features: [
@@ -165,9 +165,6 @@ export default function ProductShowcase() {
     <section id="pricing" className="py-24 relative overflow-hidden bg-background">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
-            PC Bot
-          </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Professional-grade trading automation powered by advanced AI algorithms
           </p>
@@ -180,18 +177,18 @@ export default function ProductShowcase() {
               <Card 
                 key={index}
                 className={`p-8 border-l-4 ${
-                  product.borderColor === 'lime' 
-                    ? 'border-l-lime-400' 
-                    : 'border-l-primary'
+                  product.borderColor === 'yellow' || product.borderColor === 'primary'
+                    ? 'border-l-primary' 
+                    : 'border-l-lime-400'
                 } bg-card transition-all duration-300 hover-elevate`}
                 data-testid={`card-product-${index}`}
                 style={{ 
-                  boxShadow: product.borderColor === 'lime' 
-                    ? '0 0 20px rgba(163, 230, 53, 0.3)' 
-                    : '0 0 20px rgba(234, 179, 8, 0.1)',
-                  borderImage: product.borderColor === 'lime' 
-                    ? 'linear-gradient(to bottom, #a3e635, #65a30d) 1' 
-                    : undefined
+                  boxShadow: product.borderColor === 'yellow' || product.borderColor === 'primary'
+                    ? '0 0 20px rgba(234, 179, 8, 0.1)' 
+                    : '0 0 20px rgba(163, 230, 53, 0.3)',
+                  borderImage: product.borderColor === 'yellow' || product.borderColor === 'primary'
+                    ? 'linear-gradient(to bottom, #FFD700, #b8860b) 1' 
+                    : 'linear-gradient(to bottom, #a3e635, #65a30d) 1'
                 }}
               >
                 <div className="space-y-6">
@@ -286,7 +283,7 @@ export default function ProductShowcase() {
                       ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
                     </p>
                     <Button 
-                      className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-500 hover:bg-lime-600 text-black' : ''}`}
+                      className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-500 hover:bg-lime-600 text-black' : 'bg-primary hover:bg-primary/90 text-primary-foreground'}`}
                       onClick={() => handleGetStarted(index)}
                       data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
                     >
