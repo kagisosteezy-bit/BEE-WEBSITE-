@@ -22,21 +22,21 @@ export default function ProductShowcase() {
       savings: "3500 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
-      image: mobileVpsBotImage,
-      description: "Run MetaTrader 4 & 5 Windows on Your Phone. Trade Anywhere. Trade Anytime.",
       features: [
+        "WORKS ON IOS & ANDROID WITH GOOD RAM",
         "ADVANCED TRADINGBOT STRATEGY",
         "WORKS ON ANY BROKER",
         "WORKS ON CURRENCIES & INDICES",
         "WORKS ON FOREX & CRYPTO",
         "WORKS ON MT4 & MT5 PLATFORMS",
-        "FEATURES LATEST PLUG & PLAY"
+        "FEATURES LATEST PLUG & PLAY",
+        "CLIENT VPS REQUIRES $9-14 permonth"
       ]
     },
     {
       icon: Laptop,
       title: "PC Bot",
-      subtitle: "LOCAL CLIENTS",
+      subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
       price: "1500 ZAR",
       originalPrice: "5000 ZAR",
@@ -252,9 +252,6 @@ export default function ProductShowcase() {
                         </div>
                       </div>
                     </div>
-                    <p className={`text-xs font-semibold text-center mb-3 uppercase tracking-wide ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary/80'}`}>
-                      ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
-                    </p>
                     <div className="space-y-3">
                       <Button 
                         className={`w-full font-semibold ${product.borderColor === 'lime' ? 'bg-lime-500 hover:bg-lime-600 text-black' : 'bg-primary hover:bg-primary/90 text-primary-foreground'}`}
