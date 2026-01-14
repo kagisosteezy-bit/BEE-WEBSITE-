@@ -13,14 +13,14 @@ export default function ProductShowcase() {
   const products = [
     {
       icon: TabletSmartphone,
-      title: "MOBILE VPS BOT",
+      title: "MOBILE VPS BOT - NO LAPTOP NEEDED",
       subtitle: "PRE-ORDER NOW",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "2600 ZAR",
-      originalPrice: "$188 USD",
-      discountPrice: "2600 ZAR",
+      price: "1500 ZAR",
+      originalPrice: "$125 USD",
+      discountPrice: "1500 ZAR",
       savings: "3500 ZAR",
-      period: "",
+      period: "ONCE-OFF",
       borderColor: "lime",
       image: mobileVpsBotImage,
       description: "Run MetaTrader 4 & 5 Windows on Your Phone. Trade Anywhere. Trade Anytime.",
@@ -32,7 +32,8 @@ export default function ProductShowcase() {
         "WORKS ON FOREX & CRYPTO",
         "WORKS ON MT4 & MT5 PLATFORMS",
         "FEATURES LATEST PLUG & PLAY",
-        "CLIENT VPS REQUIRES $9-14 permonth"
+        "CLIENT VPS REQUIRES $9-14 permonth",
+        "STILL ACCESSIBLE THROUGH PC AT ANYTIME"
       ]
     },
     {
@@ -40,9 +41,9 @@ export default function ProductShowcase() {
       title: "PC Bot",
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "$215 USD",
-      originalPrice: "$215 USD",
-      discountPrice: "$215 USD",
+      price: "1500 ZAR",
+      originalPrice: "$125 USD",
+      discountPrice: "1500 ZAR",
       savings: "3500 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
@@ -224,10 +225,15 @@ export default function ProductShowcase() {
                         ? 'bg-lime-400/5 border border-lime-400/20' 
                         : 'bg-primary/5 border border-primary/20'
                     } rounded-lg`}>
-                      <div className="flex items-center gap-2 justify-center">
-                        <Tag className={`w-4 h-4 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`} />
-                        <span className={`text-sm font-semibold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} uppercase tracking-wide`}>
-                          {index === 0 ? 'PRE-ORDER PRICE BELOW' : 'CURRENT SPECIAL BELOW'}
+                      <div className="flex flex-col items-center gap-1 justify-center text-center">
+                        <div className="flex items-center gap-2">
+                          <Tag className={`w-4 h-4 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`} />
+                          <span className={`text-sm font-semibold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} uppercase tracking-wide`}>
+                            {index === 0 ? 'PRE-ORDER PRICE BELOW' : 'CURRENT SPECIAL BELOW'}
+                          </span>
+                        </div>
+                        <span className={`text-[10px] font-bold ${product.borderColor === 'lime' ? 'text-lime-300' : 'text-primary/80'} uppercase tracking-tight`}>
+                          ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
                         </span>
                       </div>
                     </div>
@@ -247,9 +253,6 @@ export default function ProductShowcase() {
                         <div className="flex items-baseline gap-1">
                           <span className={`font-display text-2xl font-bold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
                             {product.price}
-                          </span>
-                          <span className={`text-sm font-semibold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
-                            {product.period}
                           </span>
                         </div>
                       </div>
