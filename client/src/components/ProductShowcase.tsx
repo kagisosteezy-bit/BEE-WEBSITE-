@@ -267,7 +267,7 @@ export default function ProductShowcase() {
                         onClick={() => handleGetStarted(index)}
                         data-testid={`button-get-started-${product.title.toLowerCase().replace(/\s+/g, '-')}`}
                       >
-                        Get Started
+                        Get Started {">"} Local
                       </Button>
                       <Button 
                         variant="outline"
