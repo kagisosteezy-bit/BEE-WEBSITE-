@@ -233,7 +233,7 @@ export default function ProductShowcase() {
                     {/* Price Display */}
                     <div className="space-y-2 mb-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">LOCAL PRICE :</span>
+                        <span className="text-muted-foreground text-sm">{product.priceLabel}</span>
                         <div className="flex items-baseline gap-1">
                           <span className="font-display text-lg font-bold text-muted-foreground decoration-2">
                             {product.originalPrice}
@@ -241,7 +241,7 @@ export default function ProductShowcase() {
                         </div>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">{product.priceLabel}</span>
+                        <span className="text-muted-foreground text-sm">LOCAL PRICE :</span>
                         <div className="flex items-baseline gap-1">
                           <span className={`font-display text-2xl font-bold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`}>
                             {product.price}
@@ -265,7 +265,7 @@ export default function ProductShowcase() {
                       </Button>
                       <Button 
                         variant="outline"
-                        className="w-full font-bold border-primary text-primary hover:bg-primary/10"
+                        className="w-full font-bold border-primary text-primary hover:bg-primary/10 bg-primary/5"
                         onClick={() => setLocation('/international-payment')}
                         data-testid={`button-get-started-international-${index}`}
                       >
