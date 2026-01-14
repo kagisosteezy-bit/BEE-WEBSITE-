@@ -284,6 +284,13 @@ export default function ProductShowcase() {
             );
           })}
         </div>
+
+        <div className="mt-16 max-w-4xl mx-auto text-center border-t border-primary/20 pt-8 px-4">
+          <h4 className="font-heading text-lg font-bold text-primary mb-4 uppercase tracking-wider">Disclaimer</h4>
+          <p className="text-muted-foreground text-sm leading-relaxed italic">
+            Forex trading provides access to global financial markets and potential opportunities. As with any form of trading, there is an element of risk, and results can vary depending on market conditions and individual decisions. We encourage traders to stay informed, manage risk carefully, and trade at a level that suits their experience. Past performance does not guarantee future results.
+          </p>
+        </div>
       </div>
     </section>
   );
