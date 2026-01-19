@@ -14,7 +14,7 @@ export default function ProductShowcase() {
     {
       icon: TabletSmartphone,
       title: "MOBILE VPS BOT",
-      subtitle: "PRE-ORDER NOW",
+      subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
       price: "2600 ZAR",
       originalPrice: "$188 USD",
@@ -23,7 +23,7 @@ export default function ProductShowcase() {
       period: "ONCE-OFF",
       borderColor: "lime",
       image: mobileVpsBotImage,
-      description: "Run MetaTrader 4 & 5 Windows on Your Phone. Trade Anywhere. Trade Anytime.",
+      description: "Run MetaTrader 4 & 5 Windows on Your Phone Without A PC. Trade Anywhere. Trade Anytime.",
       features: [
         "WORKS ON IOS & ANDROID WITH GOOD RAM",
         "ADVANCED TRADINGBOT STRATEGY",
