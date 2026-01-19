@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Laptop, TabletSmartphone, CheckCircle2, Tag } from "lucide-react";
 import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
-import mobileVpsBotImage from "@assets/image_Pippit_202601141801_1768412402649.png";
+import mobileVpsBotImage from "@assets/image_Pippit_202601191152_1768816819985.png";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
@@ -13,7 +13,7 @@ export default function ProductShowcase() {
   const products = [
     {
       icon: TabletSmartphone,
-      title: "MOBILE VPS BOT - NO LAPTOP NEEDED",
+      title: "MOBILE VPS BOT",
       subtitle: "PRE-ORDER NOW",
       priceLabel: "INTERNATIONAL PRICE:",
       price: "2600 ZAR",
@@ -231,7 +231,7 @@ export default function ProductShowcase() {
                         <div className="flex items-center gap-2">
                           <Tag className={`w-4 h-4 ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'}`} />
                           <span className={`text-sm font-semibold ${product.borderColor === 'lime' ? 'text-lime-400' : 'text-primary'} uppercase tracking-wide`}>
-                            {index === 0 ? 'PRE-ORDER PRICE BELOW' : 'CURRENT SPECIAL BELOW'}
+                            CURRENT SPECIAL BELOW
                           </span>
                         </div>
                       </div>
