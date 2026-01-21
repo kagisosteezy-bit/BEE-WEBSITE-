@@ -45,9 +45,14 @@ export default function LocalPayment() {
 
           {/* Capitec Bank */}
           <Card className="p-6 mb-6 border-l-4 border-l-primary bg-card">
-            <h2 className="font-heading text-2xl font-bold text-primary mb-6 text-center">
-              CAPITEC BANK
-            </h2>
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                <span className="text-primary font-bold text-xl">CAPITEC</span>
+              </div>
+              <h2 className="font-heading text-2xl font-bold text-primary text-center uppercase">
+                CAPITEC BANK
+              </h2>
+            </div>
             
             <div className="space-y-4">
               {/* Account Number */}
@@ -57,12 +62,13 @@ export default function LocalPayment() {
                   <p className="font-mono text-lg font-bold text-foreground">2062428428</p>
                 </div>
                 <Button
-                  size="icon"
                   variant="outline"
                   onClick={() => copyToClipboard("2062428428", "Account number")}
                   data-testid="button-copy-capitec-account"
+                  className="gap-2 font-bold"
                 >
                   <Copy className="w-4 h-4" />
+                  CLICK TO COPY
                 </Button>
               </div>
 
@@ -73,12 +79,13 @@ export default function LocalPayment() {
                   <p className="font-mono text-lg font-bold text-foreground">0751744059</p>
                 </div>
                 <Button
-                  size="icon"
                   variant="outline"
                   onClick={() => copyToClipboard("0751744059", "Cell number")}
                   data-testid="button-copy-capitec-cell"
+                  className="gap-2 font-bold"
                 >
                   <Copy className="w-4 h-4" />
+                  CLICK TO COPY
                 </Button>
               </div>
 
@@ -93,9 +100,14 @@ export default function LocalPayment() {
 
           {/* FNB Bank */}
           <Card className="p-6 mb-8 border-l-4 border-l-primary bg-card">
-            <h2 className="font-heading text-2xl font-bold text-primary mb-6 text-center">
-              FNB BANK
-            </h2>
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                <span className="text-primary font-bold text-xl">FNB</span>
+              </div>
+              <h2 className="font-heading text-2xl font-bold text-primary text-center uppercase">
+                FNB BANK
+              </h2>
+            </div>
             
             <div className="space-y-4">
               {/* Account Number */}
@@ -105,12 +117,13 @@ export default function LocalPayment() {
                   <p className="font-mono text-lg font-bold text-foreground">63076921410</p>
                 </div>
                 <Button
-                  size="icon"
                   variant="outline"
                   onClick={() => copyToClipboard("63076921410", "Account number")}
                   data-testid="button-copy-fnb-account"
+                  className="gap-2 font-bold"
                 >
                   <Copy className="w-4 h-4" />
+                  CLICK TO COPY
                 </Button>
               </div>
 

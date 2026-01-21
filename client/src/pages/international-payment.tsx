@@ -3,7 +3,8 @@ import { Card } from "@/components/ui/card";
 import { Copy, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
-import { SiWhatsapp } from "react-icons/si";
+import { SiWhatsapp, SiBitcoincash, SiPaypal } from "react-icons/si";
+import { FaDollarSign } from "react-icons/fa";
 
 export default function InternationalPayment() {
   const { toast } = useToast();
@@ -39,15 +40,20 @@ export default function InternationalPayment() {
               International Payment Details
             </h1>
             <p className="text-muted-foreground">
-              Please make your payment using one of the crypto addresses below
+              Please make your payment using one of the payment methods below
             </p>
           </div>
 
           {/* USDT */}
           <Card className="p-6 mb-6 border-l-4 border-l-primary bg-card">
-            <h2 className="font-heading text-2xl font-bold text-primary mb-6 text-center">
-              USDT
-            </h2>
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-3">
+                <FaDollarSign className="w-8 h-8 text-primary" />
+              </div>
+              <h2 className="font-heading text-2xl font-bold text-primary text-center">
+                USDT (TRC20)
+              </h2>
+            </div>
             
             <div className="space-y-4">
               {/* Address */}
@@ -59,13 +65,13 @@ export default function InternationalPayment() {
                   </p>
                 </div>
                 <Button
-                  size="icon"
                   variant="outline"
                   onClick={() => copyToClipboard("TFhqjfqkphqZiasjAFY4GwXjqJZDC937Dq", "USDT address")}
                   data-testid="button-copy-usdt-address"
-                  className="flex-shrink-0"
+                  className="flex-shrink-0 gap-2 font-bold"
                 >
                   <Copy className="w-4 h-4" />
+                  CLICK TO COPY
                 </Button>
               </div>
 
@@ -80,9 +86,14 @@ export default function InternationalPayment() {
 
           {/* BITCOIN */}
           <Card className="p-6 mb-6 border-l-4 border-l-primary bg-card">
-            <h2 className="font-heading text-2xl font-bold text-primary mb-6 text-center">
-              BITCOIN
-            </h2>
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-3">
+                <SiBitcoincash className="w-8 h-8 text-primary" />
+              </div>
+              <h2 className="font-heading text-2xl font-bold text-primary text-center">
+                BITCOIN
+              </h2>
+            </div>
             
             <div className="space-y-4">
               {/* Address */}
@@ -94,13 +105,13 @@ export default function InternationalPayment() {
                   </p>
                 </div>
                 <Button
-                  size="icon"
                   variant="outline"
                   onClick={() => copyToClipboard("1DDYG6bAnwx7Aqty6tCfrj9uB6Hp9apBh9", "Bitcoin address")}
                   data-testid="button-copy-bitcoin-address"
-                  className="flex-shrink-0"
+                  className="flex-shrink-0 gap-2 font-bold"
                 >
                   <Copy className="w-4 h-4" />
+                  CLICK TO COPY
                 </Button>
               </div>
 
@@ -115,9 +126,14 @@ export default function InternationalPayment() {
 
           {/* PAYPAL */}
           <Card className="p-6 mb-8 border-l-4 border-l-primary bg-card">
-            <h2 className="font-heading text-2xl font-bold text-primary mb-6 text-center">
-              PAYPAL
-            </h2>
+            <div className="flex flex-col items-center mb-6">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-3">
+                <SiPaypal className="w-8 h-8 text-primary" />
+              </div>
+              <h2 className="font-heading text-2xl font-bold text-primary text-center">
+                PAYPAL
+              </h2>
+            </div>
             
             <div className="space-y-4">
               {/* PayPal Link */}
@@ -134,13 +150,13 @@ export default function InternationalPayment() {
                   </a>
                 </div>
                 <Button
-                  size="icon"
                   variant="outline"
                   onClick={() => copyToClipboard("http://paypal.me/KagisoMabula", "PayPal link")}
                   data-testid="button-copy-paypal-link"
-                  className="flex-shrink-0"
+                  className="flex-shrink-0 gap-2 font-bold"
                 >
                   <Copy className="w-4 h-4" />
+                  CLICK TO COPY
                 </Button>
               </div>
 
