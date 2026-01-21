@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { SiWhatsapp } from "react-icons/si";
 import capitecLogo from "@assets/image_Pippit_202601211132_1768988239826.png";
+import fnbLogo from "@assets/image_Pippit_202601211037_1768988483854.png";
 
 export default function LocalPayment() {
   const { toast } = useToast();
@@ -106,8 +107,12 @@ export default function LocalPayment() {
           {/* FNB Bank */}
           <Card className="p-6 mb-8 border-l-4 border-l-primary bg-card">
             <div className="flex flex-col items-center mb-6">
-              <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                <span className="text-primary font-bold text-xl">FNB</span>
+              <div className="w-full max-w-[200px] mb-3">
+                <img 
+                  src={fnbLogo} 
+                  alt="FNB Bank" 
+                  className="w-full h-auto rounded-lg"
+                />
               </div>
               <h2 className="font-heading text-2xl font-bold text-primary text-center uppercase">
                 FNB BANK
