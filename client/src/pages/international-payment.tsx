@@ -4,7 +4,7 @@ import { Copy, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { SiWhatsapp, SiBitcoincash, SiPaypal } from "react-icons/si";
-import { FaDollarSign } from "react-icons/fa";
+import trc20Logo from "@assets/stock_images/usdt_trc20_logo_with_24b6d4ba.jpg";
 
 export default function InternationalPayment() {
   const { toast } = useToast();
@@ -47,8 +47,12 @@ export default function InternationalPayment() {
           {/* USDT */}
           <Card className="p-6 mb-6 border-l-4 border-l-primary bg-card">
             <div className="flex flex-col items-center mb-6">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-3">
-                <FaDollarSign className="w-8 h-8 text-primary" />
+              <div className="w-16 h-16 rounded-full overflow-hidden bg-primary/10 flex items-center justify-center mb-3">
+                <img 
+                  src={trc20Logo} 
+                  alt="USDT TRC20" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h2 className="font-heading text-2xl font-bold text-primary text-center">
                 USDT (TRC20)
