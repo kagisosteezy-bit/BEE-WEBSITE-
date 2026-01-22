@@ -12,6 +12,28 @@ import { useLocation } from "wouter";
 export default function ProductShowcase() {
   const products = [
     {
+      icon: Laptop,
+      title: "PC Bot",
+      subtitle: "",
+      priceLabel: "INTERNATIONAL PRICE:",
+      price: "2000 ZAR",
+      originalPrice: "$165 USD",
+      discountPrice: "2000 ZAR",
+      savings: "3500 ZAR",
+      period: "ONCE-OFF",
+      borderColor: "yellow",
+      image: pcBotImage,
+      description: "Professional-grade trading bot for desktop power users",
+      features: [
+        "ADVANCED TRADINGBOT STRATEGY",
+        "WORKS ON ANY BROKER",
+        "WORKS ON CURRENCIES & INDICES",
+        "WORKS ON FOREX & CRYPTO",
+        "WORKS ON MT4 & MT5 PLATFORMS",
+        "FEATURES LATEST PLUG & PLAY"
+      ]
+    },
+    {
       icon: TabletSmartphone,
       title: "MOBILE VPS BOT",
       subtitle: "",
@@ -34,28 +56,6 @@ export default function ProductShowcase() {
         "FEATURES LATEST PLUG & PLAY",
         "CLIENT VPS REQUIRES $9-14 permonth",
         "STILL ACCESSIBLE THROUGH PC AT ANYTIME"
-      ]
-    },
-    {
-      icon: Laptop,
-      title: "PC Bot",
-      subtitle: "",
-      priceLabel: "INTERNATIONAL PRICE:",
-      price: "2000 ZAR",
-      originalPrice: "$165 USD",
-      discountPrice: "2000 ZAR",
-      savings: "3500 ZAR",
-      period: "ONCE-OFF",
-      borderColor: "yellow",
-      image: pcBotImage,
-      description: "Professional-grade trading bot for desktop power users",
-      features: [
-        "ADVANCED TRADINGBOT STRATEGY",
-        "WORKS ON ANY BROKER",
-        "WORKS ON CURRENCIES & INDICES",
-        "WORKS ON FOREX & CRYPTO",
-        "WORKS ON MT4 & MT5 PLATFORMS",
-        "FEATURES LATEST PLUG & PLAY"
       ]
     }
   ];
@@ -239,7 +239,7 @@ export default function ProductShowcase() {
 
                     {/* Price Display */}
                     <div className="space-y-2 mb-3">
-                      {index === 1 && (
+                      {index === 0 && (
                         <p className="text-xs font-bold text-primary text-center uppercase tracking-tight mb-2">
                           ONCE-OFF PAYMENT NO EXTRA HIDDEN FEES
                         </p>
