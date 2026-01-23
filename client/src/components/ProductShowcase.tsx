@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Laptop, TabletSmartphone, CheckCircle2, Tag } from "lucide-react";
 import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
-import mobileVpsBotImage from "@assets/image_Pippit_202601191152_1768816819985.png";
+import mobileVpsBotImage from "@assets/image_Pippit_202601230221_1769128002777.png";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
