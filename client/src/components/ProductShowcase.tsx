@@ -48,6 +48,7 @@ export default function ProductShowcase() {
       description: "Run MetaTrader 4 & 5 Windows on Your Phone Without A PC. Trade Anywhere. Trade Anytime.",
       features: [
         "WORKS ON IOS & ANDROID WITH GOOD RAM",
+        "FREE INSTALLATION",
         "ADVANCED TRADINGBOT STRATEGY",
         "WORKS ON ANY BROKER",
         "WORKS ON CURRENCIES & INDICES",
