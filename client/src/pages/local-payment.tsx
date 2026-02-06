@@ -152,12 +152,12 @@ export default function LocalPayment() {
             
             <Button
               size="lg"
-              className="w-full font-semibold gap-2 bg-primary hover:bg-primary/90 text-primary-foreground"
-              onClick={() => window.open('https://wa.me/message/BWXKGU3J7U65K1', '_blank')}
-              data-testid="button-receive-package-whatsapp"
+              className="w-full font-semibold gap-2 bg-[#0088cc] hover:bg-[#0088cc]/90 text-white"
+              onClick={() => window.open('https://t.me/KagisoSteezy', '_blank')}
+              data-testid="button-receive-package-telegram"
             >
-              <SiWhatsapp className="w-5 h-5" />
-              CONTACT WHATSAPP
+              <Send className="w-5 h-5" />
+              CONTACT TELEGRAM
             </Button>
 
             <div className="flex items-center gap-4 py-1">
@@ -168,12 +168,12 @@ export default function LocalPayment() {
 
             <Button
               size="lg"
-              className="w-full font-semibold gap-2 bg-[#0088cc] hover:bg-[#0088cc]/90 text-white"
-              onClick={() => window.open('https://t.me/KagisoSteezy', '_blank')}
-              data-testid="button-receive-package-telegram"
+              className="w-full font-semibold gap-2 bg-primary hover:bg-primary/90 text-primary-foreground"
+              onClick={() => window.open('https://wa.me/message/BWXKGU3J7U65K1', '_blank')}
+              data-testid="button-receive-package-whatsapp"
             >
-              <Send className="w-5 h-5" />
-              CONTACT TELEGRAM
+              <SiWhatsapp className="w-5 h-5" />
+              CONTACT WHATSAPP
             </Button>
             
             <p className="text-sm text-muted-foreground mt-3">
