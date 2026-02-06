@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Copy, ArrowLeft } from "lucide-react";
+import { Copy, ArrowLeft, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { SiWhatsapp } from "react-icons/si";
@@ -146,19 +146,32 @@ export default function LocalPayment() {
             </div>
           </Card>
 
-          {/* WhatsApp Button */}
-          <div className="text-center">
+          {/* Contact Section */}
+          <div className="space-y-4 text-center max-w-md mx-auto">
+            <h3 className="font-heading text-xl font-bold text-primary uppercase">Receive Package</h3>
+            
             <Button
               size="lg"
-              className="w-full max-w-md font-semibold gap-2"
-              onClick={() => window.open('https://wa.me/27792620133', '_blank')}
-              data-testid="button-receive-package"
+              className="w-full font-semibold gap-2 bg-primary hover:bg-primary/90 text-primary-foreground"
+              onClick={() => window.open('https://wa.me/message/BWXKGU3J7U65K1', '_blank')}
+              data-testid="button-receive-package-whatsapp"
             >
               <SiWhatsapp className="w-5 h-5" />
-              RECEIVE PACKAGE
+              CONTACT WHATSAPP
             </Button>
-            <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto">
-              Click above to contact us on WhatsApp after making payment With Proof Of Payment (We Accept PDFs / ScreenShot)
+
+            <Button
+              size="lg"
+              className="w-full font-semibold gap-2 bg-[#0088cc] hover:bg-[#0088cc]/90 text-white"
+              onClick={() => window.open('https://t.me/KagisoSteezy', '_blank')}
+              data-testid="button-receive-package-telegram"
+            >
+              <Send className="w-5 h-5" />
+              CONTACT TELEGRAM
+            </Button>
+            
+            <p className="text-sm text-muted-foreground mt-3">
+              Click above to contact us after making payment With Proof Of Payment (We Accept PDFs / ScreenShot)
             </p>
           </div>
         </div>
