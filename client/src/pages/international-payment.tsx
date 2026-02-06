@@ -183,6 +183,12 @@ export default function InternationalPayment() {
               CONTACT WHATSAPP
             </Button>
 
+            <div className="flex items-center gap-4 py-1">
+              <div className="h-px flex-1 bg-primary/20"></div>
+              <span className="text-xs font-bold text-primary/50 uppercase tracking-widest">OR</span>
+              <div className="h-px flex-1 bg-primary/20"></div>
+            </div>
+
             <Button
               size="lg"
               className="w-full font-semibold gap-2 bg-[#0088cc] hover:bg-[#0088cc]/90 text-white"
