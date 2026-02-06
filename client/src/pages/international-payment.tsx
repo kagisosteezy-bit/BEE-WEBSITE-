@@ -175,7 +175,7 @@ export default function InternationalPayment() {
             
             <Button
               size="lg"
-              className="w-full font-semibold gap-2 bg-[#0088cc] hover:bg-[#0088cc]/90 text-white"
+              className="w-full font-semibold gap-2 bg-[#f59e0b] hover:bg-[#d97706] text-white"
               onClick={() => window.open('https://t.me/KagisoSteezy', '_blank')}
               data-testid="button-receive-package-telegram"
             >
