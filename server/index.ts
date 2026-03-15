@@ -1,4 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
+import fs from "fs";
+import path from "path";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -47,10 +49,15 @@ app.use((req, res, next) => {
     throw err;
   });
 
-  // importantly only setup vite in development and after
-  // setting up all the other routes so the catch-all route
-  // doesn't interfere with the other routes
-  if (app.get("env") === "development") {
+  // Use Vite only in development. In production the built client is served as static files.
+  // We detect production either by NODE_ENV=production OR by the presence of the built
+  // dist/public directory (handles cases where NODE_ENV is not explicitly set).
+  const builtClientDir = path.resolve(import.meta.dirname, "public");
+  const isProduction =
+    process.env.NODE_ENV === "production" ||
+    (process.env.NODE_ENV !== "development" && fs.existsSync(builtClientDir));
+
+  if (!isProduction) {
     await setupVite(app, server);
   } else {
     serveStatic(app);
