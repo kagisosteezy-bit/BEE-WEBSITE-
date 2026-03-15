@@ -4,8 +4,8 @@ import { Copy, ArrowLeft, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { SiWhatsapp } from "react-icons/si";
-import capitecLogo from "@assets/image_Pippit_202601211132_1768988239826.png";
-import fnbLogo from "@assets/image_Pippit_202601211037_1768988483854.png";
+import capitecLogo from "@assets/capitec-logo.webp";
+import fnbLogo from "@assets/fnb-logo.webp";
 
 export default function LocalPayment() {
   const { toast } = useToast();
@@ -53,6 +53,9 @@ export default function LocalPayment() {
                   src={capitecLogo} 
                   alt="Capitec Bank" 
                   className="w-full h-auto rounded-lg"
+                  width={400}
+                  height={200}
+                  fetchpriority="high"
                 />
               </div>
               <h2 className="font-heading text-2xl font-bold text-primary text-center uppercase">
@@ -112,6 +115,9 @@ export default function LocalPayment() {
                   src={fnbLogo} 
                   alt="FNB Bank" 
                   className="w-full h-auto rounded-lg"
+                  width={400}
+                  height={200}
+                  fetchpriority="high"
                 />
               </div>
               <h2 className="font-heading text-2xl font-bold text-primary text-center uppercase">
