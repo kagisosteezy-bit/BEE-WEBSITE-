@@ -148,8 +148,6 @@ export default function LocalPayment() {
 
           {/* Contact Section */}
           <div className="space-y-4 text-center max-w-md mx-auto">
-            <h3 className="font-heading text-xl font-bold text-primary uppercase">Receive Package</h3>
-            
             <Button
               size="lg"
               className="w-full font-semibold gap-2 bg-[#f59e0b] hover:bg-[#d97706] text-black"

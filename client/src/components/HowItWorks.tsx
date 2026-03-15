@@ -1,5 +1,4 @@
 import { ShoppingCart, Package, Settings, Users, TrendingUp } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function HowItWorks() {
   const steps = [
@@ -14,10 +13,9 @@ export default function HowItWorks() {
       number: "02",
       icon: Package,
       title: "Package",
-      description: "Click Button Below To Receive Your Package, The Package Has Everything You Need To Know About BumbleBee CeeS TradingBot, Also Bring Your Proof Of Payment To Receive Your Powerful Package",
-      hasButton: true,
-      buttonText: "Receive Package",
-      buttonLink: "https://wa.me/27792620133"
+      description: "Click Button Below To Receive Your Package",
+      subDescription: "The Package Has Everything You Need To Know About BumbleBee CeeS TradingBot, Also Bring Your Proof Of Payment To Receive Your Powerful Package",
+      hasButton: false
     },
     {
       number: "03",
@@ -91,15 +89,10 @@ export default function HowItWorks() {
                     <p className="text-muted-foreground text-sm">
                       {step.description}
                     </p>
-                    {step.hasButton && (
-                      <Button 
-                        size="sm"
-                        className="mt-4"
-                        onClick={() => window.open(step.buttonLink, '_blank')}
-                        data-testid="button-receive-package"
-                      >
-                        {step.buttonText}
-                      </Button>
+                    {(step as any).subDescription && (
+                      <p className="text-muted-foreground text-sm mt-2">
+                        {(step as any).subDescription}
+                      </p>
                     )}
                   </div>
                 </div>

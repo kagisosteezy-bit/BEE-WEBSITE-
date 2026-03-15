@@ -1,8 +1,18 @@
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import heroImage from "@assets/chart-image_1760100189197.png";
 
 export default function Hero() {
+  const particles = useMemo(() =>
+    Array.from({ length: 15 }, (_, i) => ({
+      id: i,
+      left: `${(i * 7.3 + 3) % 100}%`,
+      top: `${(i * 6.7 + 5) % 100}%`,
+      duration: `${3 + (i % 4)}s`,
+      delay: `${(i % 3) * 0.7}s`,
+    })), []);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: "smooth" });
@@ -39,14 +49,14 @@ export default function Hero() {
 
       {/* Floating Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(15)].map((_, i) => (
+        {particles.map((p) => (
           <div
-            key={i}
+            key={p.id}
             className="absolute w-1 h-1 bg-primary/40 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `float ${3 + Math.random() * 4}s ease-in-out infinite ${Math.random() * 2}s`,
+              left: p.left,
+              top: p.top,
+              animation: `float ${p.duration} ease-in-out infinite ${p.delay}`,
             }}
           />
         ))}
