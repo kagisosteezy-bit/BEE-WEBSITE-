@@ -1,0 +1,63 @@
+Create a modern, high-end landing page UI for a product called "Bumble Bee Cees PC Bot".
+
+STYLE:
+- Dark futuristic theme (black background #0b0b0b)
+- Primary accent: glowing yellow/gold (#FFC300 to #FFB000 gradient)
+- Subtle honeycomb/hex pattern overlay in background
+- Neon glowing borders around sections (thin, sharp, premium feel)
+- UI should feel like a high-end trading dashboard / AI product
+
+LAYOUT:
+
+1. TOP SECTION
+- Small square icon container with yellow glow (use a minimal laptop icon)
+- Title: "PC BOT"
+- Font: Bold, futuristic (Orbitron / Exo / Rajdhani style)
+- Subtitle: "Professional-grade trading bot for desktop power users"
+- Subtitle color: light gray (#bfbfbf)
+
+2. MAIN IMAGE SECTION
+- DO NOT CHANGE the image provided (keep original Bumble Bee visual)
+- Wrap image inside a glowing bordered container
+- Border should be slightly rounded with neon yellow glow
+- Add subtle shadow + depth
+
+3. BOT FEATURES SECTION
+- Title: "BOT FEATURES"
+- Title inside a stylized futuristic tab/label (with glowing edges)
+- Feature list with yellow check icons:
+    ✓ Advanced trading bot strategy
+    ✓ Works on any broker
+    ✓ Works on currencies & indices
+    ✓ Works on forex & crypto
+    ✓ Works on MT4 & MT5
+    ✓ Features latest plug & play
+
+- Text color: white (#ffffff)
+- Secondary text: gray (#cfcfcf)
+
+4. "BROKER I USE" SECTION
+- DO NOT MODIFY this section
+- Keep existing design, colors, and placement exactly as is
+
+DESIGN DETAILS:
+- Add glowing corner borders (tech-style frame edges)
+- Use soft inner shadows + outer glow
+- Add layered depth (cards should feel elevated)
+- Smooth spacing and alignment (mobile-first responsive)
+- Slight animations (hover glow, soft pulsing borders)
+
+FONTS:
+- Headings: Orbitron / Exo (bold)
+- Body: Poppins / Inter
+
+OUTPUT:
+- Clean HTML, CSS (and optional JS for animations)
+- Fully responsive (mobile optimized first)
+- Use modern CSS (flexbox/grid)
+- No unnecessary clutter, keep it premium and minimal
+
+IMPORTANT:
+- Keep the main product image unchanged
+- Keep "Broker I Use" section unchanged
+- Focus on upgrading borders, layout, and typography only

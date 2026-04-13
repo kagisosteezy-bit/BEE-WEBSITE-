@@ -1,4 +1,3 @@
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import image1 from "@assets/WhatsApp Image 2025-10-11 at 14.24.34_bd17e5ac_1760185911124.jpg";
 import image2 from "@assets/WhatsApp Image 2025-10-11 at 14.24.35_b0465ea7_1760185911123.jpg";
@@ -14,115 +13,104 @@ import image11 from "@assets/WhatsApp Image 2025-10-11 at 14.24.31_33632c9e_1760
 import image12 from "@assets/WhatsApp Image 2025-10-11 at 14.24.32_38b5863c_1760185911134.jpg";
 
 export default function Testimonials() {
-  // Real WhatsApp screenshots from actual BumbleBee CeeS traders
   const traderResults = [
-    {
-      image: image1,
-      caption: "This BOT is too much 🔥🔥🙏"
-    },
-    {
-      image: image2,
-      caption: "Gold 🔥🙌 - The bot is too much"
-    },
-    {
-      image: image3,
-      caption: "Matthew 18:20 with BumbleBee 🐝"
-    },
-    {
-      image: image4,
-      caption: "Bee 🐝 strikes again 😢"
-    },
-    {
-      image: image5,
-      caption: "Trading Results & Withdrawals"
-    },
-    {
-      image: image6,
-      caption: "Life after using Bumble Bee 🤑🤣🤣🔥"
-    },
-    {
-      image: image7,
-      caption: "Payment Notifications"
-    },
-    {
-      image: image8,
-      caption: "Trading Performance"
-    },
-    {
-      image: image9,
-      caption: "New version 🔥 - Live Trading"
-    },
-    {
-      image: image10,
-      caption: "Bumblebee cees 🔥 it on fire bafe2"
-    },
-    {
-      image: image11,
-      caption: "Let's Bumblebee the Market 🙏🔥"
-    },
-    {
-      image: image12,
-      caption: "Withdrawal Success"
-    }
+    { image: image1, caption: "This BOT is too much 🔥🔥🙏" },
+    { image: image2, caption: "Gold 🔥🙌 - The bot is too much" },
+    { image: image3, caption: "Matthew 18:20 with BumbleBee 🐝" },
+    { image: image4, caption: "Bee 🐝 strikes again 😢" },
+    { image: image5, caption: "Trading Results & Withdrawals" },
+    { image: image6, caption: "Life after using Bumble Bee 🤑🤣🤣🔥" },
+    { image: image7, caption: "Payment Notifications" },
+    { image: image8, caption: "Trading Performance" },
+    { image: image9, caption: "New version 🔥 - Live Trading" },
+    { image: image10, caption: "Bumblebee cees 🔥 it on fire bafe2" },
+    { image: image11, caption: "Let's Bumblebee the Market 🙏🔥" },
+    { image: image12, caption: "Withdrawal Success" }
   ];
 
   return (
-    <section id="testimonials" className="py-24 relative overflow-hidden bg-card/20">
+    <section id="testimonials" className="py-24 relative overflow-hidden bg-[#070707] hex-pattern">
+      {/* Top and bottom accent lines */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+
       <div className="container mx-auto px-4 relative z-10">
+        {/* Heading */}
         <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
-            What Traders Say
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-3 px-6 py-2 border border-primary/40 rounded-sm bg-primary/5 mb-4">
+            <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-primary">
+              What Traders Say
+            </h2>
+            <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
+          </div>
+          <p className="text-[#bfbfbf] text-lg max-w-2xl mx-auto">
             Real results from real traders in our community
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 max-w-7xl mx-auto">
           {traderResults.map((result, index) => (
-            <Card 
+            <div
               key={index}
-              className="overflow-hidden border border-primary/20 bg-card/50 hover-elevate transition-all duration-300 group"
+              className="group relative rounded-lg"
               data-testid={`trader-result-${index}`}
             >
-              <div className="relative aspect-[9/16]">
-                <img 
-                  src={result.image} 
-                  alt={result.caption}
-                  className="w-full h-full object-cover"
-                />
-                {/* Overlay gradient for caption visibility */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4">
-                  <p className="text-white text-sm font-medium line-clamp-2">
-                    {result.caption}
-                  </p>
+              {/* Corner frames */}
+              <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-primary/50 z-10 group-hover:border-primary transition-colors duration-300" />
+              <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-primary/50 z-10 group-hover:border-primary transition-colors duration-300" />
+              <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-primary/50 z-10 group-hover:border-primary transition-colors duration-300" />
+              <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-primary/50 z-10 group-hover:border-primary transition-colors duration-300" />
+
+              <div className="overflow-hidden rounded-lg border border-primary/15 group-hover:border-primary/40 transition-all duration-300 bg-[#0b0b0b]"
+                style={{ boxShadow: '0 0 0 rgba(255,195,0,0)', transition: 'box-shadow 0.3s ease' }}
+                onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 0 20px rgba(255,195,0,0.12)')}
+                onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 0 0 rgba(255,195,0,0)')}
+              >
+                <div className="relative aspect-[9/16]">
+                  <img
+                    src={result.image}
+                    alt={result.caption}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
+                    <p className="text-white text-sm font-medium line-clamp-2">{result.caption}</p>
+                  </div>
                 </div>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
 
-        {/* Call to Action */}
-        <div className="text-center mt-12">
-          <h3 className="font-display text-3xl font-bold text-primary mb-4">
-            More Like This?
-          </h3>
-          <p className="text-muted-foreground text-lg mb-6">
-            Join our community of successful traders today
-          </p>
-          <Button 
-            className="px-8"
-            data-testid="button-join-community"
-            onClick={() => window.open('https://t.me/MASSrsik8xur9AM', '_blank')}
-          >
-            Click Here
-          </Button>
+        {/* CTA */}
+        <div className="text-center mt-14">
+          <div className="inline-block relative">
+            <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-primary/60" />
+            <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-primary/60" />
+            <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-primary/60" />
+            <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-primary/60" />
+            <div className="px-10 py-8">
+              <h3 className="font-display text-3xl font-bold text-primary mb-3">
+                More Like This?
+              </h3>
+              <p className="text-[#bfbfbf] text-lg mb-6">
+                Join our community of successful traders today
+              </p>
+              <Button
+                className="px-10 py-5 font-bold text-base bg-primary text-primary-foreground hover:bg-primary/90 neon-card-yellow"
+                data-testid="button-join-community"
+                onClick={() => window.open('https://t.me/MASSrsik8xur9AM', '_blank')}
+              >
+                Click Here
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Background Effects */}
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10" />
+      <div className="absolute top-1/4 left-0 w-80 h-80 bg-primary/4 rounded-full blur-3xl -z-10" />
+      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-primary/4 rounded-full blur-3xl -z-10" />
     </section>
   );
 }

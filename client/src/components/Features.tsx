@@ -1,4 +1,4 @@
-import { Cpu, Shield, Zap, TrendingUp, Clock, Globe } from "lucide-react";
+import { Cpu, Zap, TrendingUp, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import astronautBackground from "@assets/astronaut-space-background.jpg";
 
@@ -17,12 +17,16 @@ export default function Features() {
     {
       icon: TrendingUp,
       title: "Proven Results & Accuracy",
-      description: "Watch Client Results, Consistent performance with transparent tracking and reporting"
+      description: "Watch Client Results, Consistent performance with transparent tracking and reporting",
+      hasButton: true,
+      buttonAction: "scroll"
     },
     {
       icon: TrendingUp,
       title: "Proven Bot Execution",
       description: "Watch how Our Tradingbot Plug and play, Watch how it execute trades. Experience seamless automation with real-time trade that delivers consistent results.",
+      hasButton: true,
+      buttonAction: "link",
       link: "https://www.instagram.com/bumblebee_cee_s?igsh=MTZwamdoaHc4cnY2ZQ=="
     },
     {
@@ -33,28 +37,31 @@ export default function Features() {
   ];
 
   return (
-    <section id="features" className="py-24 relative overflow-hidden bg-background">
-      {/* Astronaut Space Background */}
+    <section id="features" className="py-24 relative overflow-hidden bg-background hex-pattern">
+      {/* Space background */}
       <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 opacity-15"
+        <div
+          className="absolute inset-0 opacity-10"
           style={{
             backgroundImage: `url(${astronautBackground})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
           }}
         />
-        {/* Dark overlay for better text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/40" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
+        {/* Section heading */}
         <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary mb-4">
-            Powerful Features
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-3 mb-6 px-6 py-2 border border-primary/40 rounded-sm bg-primary/5">
+            <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-primary">
+              Powerful Features
+            </h2>
+            <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+          </div>
+          <p className="text-[#bfbfbf] text-lg max-w-2xl mx-auto">
             Everything you need for successful automated trading
           </p>
         </div>
@@ -63,50 +70,55 @@ export default function Features() {
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
-              <div 
+              <div
                 key={index}
                 className="group relative"
                 data-testid={`feature-${index}`}
               >
-                {/* Glowing Border Effect */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-yellow-500/50 rounded-lg opacity-0 group-hover:opacity-100 blur transition duration-300" />
-                
-                <div className="relative p-8 rounded-lg bg-card border border-primary/20 hover-elevate transition-all duration-300">
-                  <div className="flex items-start gap-4">
-                    {/* Icon Circle */}
-                    <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-7 h-7 text-primary" />
-                    </div>
+                {/* Corner frames */}
+                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-primary/60 z-10 transition-all duration-300 group-hover:border-primary" />
+                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-primary/60 z-10 transition-all duration-300 group-hover:border-primary" />
+                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-primary/60 z-10 transition-all duration-300 group-hover:border-primary" />
+                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-primary/60 z-10 transition-all duration-300 group-hover:border-primary" />
 
-                    {/* Content */}
-                    <div className="flex-1">
-                      <h3 className="font-heading text-xl font-bold text-foreground mb-2">
-                        {feature.title}
-                      </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {feature.description}
-                      </p>
-                      {(feature.title === "Proven Results & Accuracy" || feature.title === "Proven Bot Execution") && (
-                        <Button 
-                          size="sm"
-                          className="mt-3"
-                          onClick={() => {
-                            if (feature.title === "Proven Results & Accuracy") {
-                              document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' });
-                            } else {
-                              window.open('https://www.instagram.com/bumblebee_cee_s?igsh=MTZwamdoaHc4cnY2ZQ==', '_blank');
-                            }
-                          }}
-                          data-testid={`button-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}
-                        >
-                          Click Here
-                        </Button>
-                      )}
-                    </div>
+                {/* Hover glow bg */}
+                <div className="absolute -inset-[1px] rounded-lg bg-gradient-to-br from-primary/20 via-transparent to-primary/20 opacity-0 group-hover:opacity-100 blur-sm transition duration-400" />
+
+                <div className="relative p-7 rounded-lg bg-[#0b0b0b] border border-primary/20 group-hover:border-primary/50 transition-all duration-300"
+                  style={{ boxShadow: '0 0 0 rgba(255,195,0,0)' }}
+                >
+                  {/* Icon */}
+                  <div className="w-14 h-14 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:border-primary/60 transition-all duration-300">
+                    <Icon className="w-7 h-7 text-primary" />
                   </div>
-                  
-                  {/* Accent Line */}
-                  <div className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-primary to-transparent w-0 group-hover:w-full transition-all duration-500" />
+
+                  <h3 className="font-heading text-xl font-bold text-white mb-2">
+                    {feature.title}
+                  </h3>
+                  <p className="text-[#bfbfbf] text-sm leading-relaxed">
+                    {feature.description}
+                  </p>
+
+                  {(feature as any).hasButton && (
+                    <Button
+                      size="sm"
+                      className="mt-4 bg-primary/10 border border-primary/40 text-primary hover:bg-primary/20 font-bold tracking-wide"
+                      variant="outline"
+                      onClick={() => {
+                        if ((feature as any).buttonAction === 'scroll') {
+                          document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                          window.open((feature as any).link, '_blank');
+                        }
+                      }}
+                      data-testid={`button-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      Click Here
+                    </Button>
+                  )}
+
+                  {/* Bottom accent line */}
+                  <div className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-primary to-transparent w-0 group-hover:w-full transition-all duration-500 rounded-bl-lg" />
                 </div>
               </div>
             );
