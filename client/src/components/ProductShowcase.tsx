@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Laptop, TabletSmartphone, CheckCircle2, Tag, Zap } from "lucide-react";
-import pcBotImage from "@assets/WhatsApp Image 2025-10-23 at 11.34.55_68f95084_1761212676519.jpg";
+import pcBotImage from "@assets/BumbleBee_Cees_PC_smart_system_1776077324680.png";
 import mobileVpsBotImage from "@assets/3405CB4A-85FE-442D-BB91-F3DC40DC93B0_(1)_1771757597422.png";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
