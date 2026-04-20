@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowLeft, Shield } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 const sections = [
   {
@@ -145,62 +145,42 @@ const sections = [
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-[#070707] text-foreground">
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
+    <div className="min-h-screen bg-[#070707] text-white">
+      <div className="container mx-auto px-4 py-12 max-w-3xl">
 
         <Link href="/" data-testid="link-back-home">
-          <span className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-10 cursor-pointer text-sm font-medium">
+          <span className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-10 cursor-pointer text-sm">
             <ArrowLeft className="w-4 h-4" />
             Back to Home
           </span>
         </Link>
 
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-full px-5 py-2 mb-6">
-            <Shield className="w-4 h-4 text-primary" />
-            <span className="text-primary text-sm font-semibold tracking-widest uppercase">Legal</span>
-          </div>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-            Terms &amp; Conditions
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Last updated: 2025 &mdash; Please read these terms carefully before using our products.
-          </p>
+        <div className="mb-12">
+          <h1 className="text-4xl font-bold text-white mb-2">Terms &amp; Conditions</h1>
+          <p className="text-gray-500 text-sm">Last updated: 2025</p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-10">
           {sections.map((section) => (
-            <div
-              key={section.number}
-              className="relative bg-[#0b0b0b] border border-primary/15 rounded-xl p-6 md:p-8 overflow-hidden"
-              data-testid={`section-terms-${section.number}`}
-            >
-              <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary/60 via-primary/20 to-transparent rounded-l-xl" />
+            <div key={section.number} data-testid={`section-terms-${section.number}`}>
+              <h2 className="text-base font-bold text-white mb-3">
+                {section.number}. {section.title}
+              </h2>
 
-              <div className="flex items-start gap-4 mb-4">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-sm">
-                  {section.number}
-                </span>
-                <h2 className="text-lg md:text-xl font-bold text-primary tracking-wide leading-tight pt-1">
-                  {section.title}
-                </h2>
-              </div>
-
-              <div className="pl-12 space-y-3">
+              <div className="space-y-3">
                 {section.paragraphs?.map((p, i) => (
-                  <p key={i} className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                  <p key={i} className="text-gray-400 leading-relaxed text-sm">
                     {p}
                   </p>
                 ))}
 
                 {section.bullets &&
                   Object.entries(section.bullets).map(([heading, items]) => (
-                    <div key={heading} className="mt-3">
-                      <p className="text-white font-semibold text-sm mb-2">{heading}</p>
-                      <ul className="space-y-1.5">
+                    <div key={heading} className="mt-2">
+                      <p className="text-gray-300 text-sm mb-1">{heading}</p>
+                      <ul className="space-y-1 pl-4">
                         {items.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+                          <li key={i} className="text-gray-400 text-sm list-disc list-inside">
                             {item}
                           </li>
                         ))}
@@ -209,10 +189,9 @@ export default function Terms() {
                   ))}
 
                 {section.singleBullets && (
-                  <ul className="space-y-1.5 mt-2">
+                  <ul className="space-y-1 pl-4">
                     {section.singleBullets.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm">
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
+                      <li key={i} className="text-gray-400 text-sm list-disc list-inside">
                         {item}
                       </li>
                     ))}
@@ -220,7 +199,7 @@ export default function Terms() {
                 )}
 
                 {section.footer && (
-                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base mt-3 border-t border-primary/10 pt-3">
+                  <p className="text-gray-400 leading-relaxed text-sm">
                     {section.footer}
                   </p>
                 )}
@@ -229,7 +208,7 @@ export default function Terms() {
           ))}
         </div>
 
-        <div className="mt-14 text-center text-muted-foreground text-xs pb-8">
+        <div className="mt-14 pt-8 border-t border-white/10 text-gray-600 text-xs pb-8">
           © 2025 BumbleBee CeeS. All rights reserved.
         </div>
       </div>
