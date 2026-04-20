@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { SiTelegram } from "react-icons/si";
+import { Link } from "wouter";
 
 export default function Footer() {
 
@@ -47,6 +48,15 @@ export default function Footer() {
                 >
                   Support & Contact
                 </a>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  data-testid="link-terms"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Terms & Conditions
+                </Link>
               </li>
             </ul>
           </div>

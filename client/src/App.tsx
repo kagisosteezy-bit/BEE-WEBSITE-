@@ -9,6 +9,7 @@ const Home = lazy(() => import("@/pages/home"));
 const LocalPayment = lazy(() => import("@/pages/local-payment"));
 const InternationalPayment = lazy(() => import("@/pages/international-payment"));
 const NotFound = lazy(() => import("@/pages/not-found"));
+const Terms = lazy(() => import("@/pages/terms"));
 
 function Router() {
   return (
@@ -17,6 +18,7 @@ function Router() {
         <Route path="/" component={Home}/>
         <Route path="/local-payment" component={LocalPayment}/>
         <Route path="/international-payment" component={InternationalPayment}/>
+        <Route path="/terms" component={Terms}/>
         <Route component={NotFound} />
       </Switch>
     </Suspense>
