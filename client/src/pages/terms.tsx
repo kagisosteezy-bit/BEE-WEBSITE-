@@ -108,7 +108,6 @@ const sections = [
       `To the fullest extent permitted by law, Bumblebeecees shall not be liable for:`,
     ],
     singleBullets: [
-      "Financial losses or trading losses",
       "Technical malfunctions or interruptions",
       "Third-party service failures (e.g., brokers, platforms, APIs)",
       "Loss of data, profits, or business opportunities",
@@ -132,13 +131,6 @@ const sections = [
     paragraphs: [
       `We reserve the right to update, modify, or replace any part of these Terms at our sole discretion.`,
       `It is your responsibility to review these Terms periodically. Continued use of the Product following any changes constitutes acceptance of those changes.`,
-    ],
-  },
-  {
-    number: "11",
-    title: "GOVERNING LAW",
-    paragraphs: [
-      `These Terms shall be governed and interpreted in accordance with applicable laws. Any disputes arising shall be subject to the exclusive jurisdiction of the relevant courts.`,
     ],
   },
 ];
