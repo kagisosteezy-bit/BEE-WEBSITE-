@@ -67,8 +67,8 @@ const sections = [
       `Due to the digital and non-returnable nature of our Products, Bumblebeecees enforces a strict refund policy.`,
     ],
     singleBullets: [
-      "Refund requests will only be considered if submitted within 4 (four) days from the date of purchase",
-      "Any request made after the 4-day period will be automatically declined",
+      "Refund requests will only be considered if submitted within 24 hours from the date of purchase",
+      "Any request made after the 24-hour period will be automatically declined",
       "No exceptions will be made beyond this timeframe, regardless of usage, dissatisfaction, or performance concerns",
     ],
     footer: `By completing your purchase, you explicitly agree to this refund policy and waive any right to dispute it outside the stated conditions.`,
