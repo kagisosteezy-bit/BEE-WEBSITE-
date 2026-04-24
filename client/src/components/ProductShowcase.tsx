@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Laptop, TabletSmartphone, CheckCircle2, Tag, Zap } from "lucide-react";
+import { Laptop, TabletSmartphone, CheckCircle2, Tag, Zap, Ticket } from "lucide-react";
 import pcBotImage from "@assets/BumbleBee_Cees_PC_smart_system_1776077324680.png";
 import mobileVpsBotImage from "@assets/3405CB4A-85FE-442D-BB91-F3DC40DC93B0_(1)_1771757597422.png";
 import { useState, useEffect } from "react";
@@ -16,6 +16,15 @@ const CornerFrames = ({ isLime }: { isLime: boolean }) => (
   </>
 );
 
+const TimeBox = ({ value, label, isLime }: { value: number; label: string; isLime: boolean }) => (
+  <div className={`flex flex-col items-center justify-center rounded-md border ${isLime ? 'border-lime-400/40 bg-lime-400/5' : 'border-primary/40 bg-primary/5'} px-2 py-1.5 min-w-[48px]`}>
+    <span className={`font-display text-xl font-bold leading-none ${isLime ? 'text-lime-400' : 'text-primary'}`}>
+      {String(value).padStart(2, '0')}
+    </span>
+    <span className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">{label}</span>
+  </div>
+);
+
 export default function ProductShowcase() {
   const products = [
     {
@@ -24,9 +33,10 @@ export default function ProductShowcase() {
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
       price: "2000 ZAR",
+      discountedPrice: "1700 ZAR",
       originalPrice: "$165 USD",
-      discountPrice: "2000 ZAR",
-      savings: "3500 ZAR",
+      discountPrice: "1700 ZAR",
+      savings: "300 ZAR",
       period: "ONCE-OFF",
       borderColor: "yellow",
       image: pcBotImage,
@@ -46,9 +56,10 @@ export default function ProductShowcase() {
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
       price: "2005 ZAR",
+      discountedPrice: "1705 ZAR",
       originalPrice: "$166 USD",
-      discountPrice: "2005 ZAR",
-      savings: "3500 ZAR",
+      discountPrice: "1705 ZAR",
+      savings: "300 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
       image: mobileVpsBotImage,
@@ -68,14 +79,12 @@ export default function ProductShowcase() {
     }
   ];
 
+  // Discount ends: 2026/05/01 at 23:00 SAST (UTC+2)
+  const DISCOUNT_END = new Date('2026-05-01T23:00:00+02:00');
+
   const calculateTimeLeft = () => {
-    const targetDate = new Date('2025-11-04T23:59:59+02:00');
     const now = new Date();
-    const sastOffset = 2 * 60;
-    const localOffset = now.getTimezoneOffset();
-    const offsetDifference = (sastOffset + localOffset) * 60 * 1000;
-    const nowSAST = new Date(now.getTime() + offsetDifference);
-    const difference = targetDate.getTime() - nowSAST.getTime();
+    const difference = DISCOUNT_END.getTime() - now.getTime();
     if (difference <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     return {
       days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -86,8 +95,8 @@ export default function ProductShowcase() {
   };
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-  const [promoCodes, setPromoCodes] = useState<string[]>(["", "", ""]);
-  const [isPromoApplied, setIsPromoApplied] = useState<boolean[]>([false, false, false]);
+  const [promoCodes, setPromoCodes] = useState<string[]>(["", ""]);
+  const [isPromoApplied, setIsPromoApplied] = useState<boolean[]>([false, false]);
   const { toast } = useToast();
   const [, setLocation] = useLocation();
 
@@ -96,24 +105,26 @@ export default function ProductShowcase() {
     return () => clearInterval(timer);
   }, []);
 
+  const discountExpired = DISCOUNT_END.getTime() - Date.now() <= 0;
+
   const handleApplyPromo = (productIndex: number) => {
-    const validCode = "BEE2025";
+    const validCode = "BEE2026";
     if (promoCodes[productIndex].trim().toUpperCase() === validCode) {
-      const newIsPromoApplied = [...isPromoApplied];
-      newIsPromoApplied[productIndex] = true;
-      setIsPromoApplied(newIsPromoApplied);
+      const updated = [...isPromoApplied];
+      updated[productIndex] = true;
+      setIsPromoApplied(updated);
       toast({
-        title: "🎉 Promo Code Applied!",
-        description: `You've unlocked the special discount price of ${products[productIndex].discountPrice}!`,
+        title: "🎉 Discount Applied!",
+        description: `Special price unlocked: ${products[productIndex].discountedPrice}!`,
         duration: 5000,
       });
     } else {
-      const newIsPromoApplied = [...isPromoApplied];
-      newIsPromoApplied[productIndex] = false;
-      setIsPromoApplied(newIsPromoApplied);
+      const updated = [...isPromoApplied];
+      updated[productIndex] = false;
+      setIsPromoApplied(updated);
       toast({
-        title: "Invalid Promo Code",
-        description: "Please check your code and try again.",
+        title: "Invalid Code",
+        description: "Please check your discount code and try again.",
         variant: "destructive",
         duration: 3000,
       });
@@ -121,14 +132,13 @@ export default function ProductShowcase() {
   };
 
   const handlePromoCodeChange = (productIndex: number, value: string) => {
-    const newPromoCodes = [...promoCodes];
-    newPromoCodes[productIndex] = value;
-    setPromoCodes(newPromoCodes);
+    const updated = [...promoCodes];
+    updated[productIndex] = value;
+    setPromoCodes(updated);
   };
 
   return (
     <section id="pricing" className="py-24 relative overflow-hidden bg-background hex-pattern">
-      {/* Ambient glow blobs */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -146,13 +156,13 @@ export default function ProductShowcase() {
             const accentColor = isLime ? 'text-lime-400' : 'text-primary';
             const borderClass = isLime ? 'border-lime-400/40' : 'border-primary/40';
             const glowClass = isLime ? 'neon-card-lime' : 'neon-card-yellow';
-            const bgAccent = isLime ? 'bg-lime-400/5' : 'bg-primary/5';
             const iconBg = isLime ? 'bg-lime-400/10 border-lime-400/30' : 'bg-primary/10 border-primary/30';
             const iconColor = isLime ? 'text-lime-400' : 'text-primary';
             const checkColor = isLime ? 'text-lime-400' : 'text-primary';
             const btnClass = isLime
               ? 'bg-lime-500 hover:bg-lime-400 text-black font-bold'
               : 'bg-primary hover:bg-primary/90 text-primary-foreground font-bold';
+            const promoApplied = isPromoApplied[index];
 
             return (
               <div
@@ -160,10 +170,7 @@ export default function ProductShowcase() {
                 className={`relative rounded-lg ${glowClass} group`}
                 data-testid={`card-product-${index}`}
               >
-                {/* Corner frames */}
                 <CornerFrames isLime={isLime} />
-
-                {/* Animated border glow line (top) */}
                 <div
                   className={`absolute top-0 left-8 right-8 h-px ${isLime ? 'bg-lime-400' : 'bg-primary'} opacity-60`}
                   style={{ animation: 'border-glow 2.5s ease-in-out infinite' }}
@@ -173,10 +180,9 @@ export default function ProductShowcase() {
                   style={{ animation: 'border-glow 2.5s ease-in-out infinite 1.25s' }}
                 />
 
-                {/* Card body */}
                 <div className={`relative rounded-lg border ${borderClass} bg-[#0b0b0b] p-8 space-y-6`}>
 
-                  {/* Icon + title row */}
+                  {/* Icon + title */}
                   <div className="flex items-center gap-4">
                     <div className={`w-16 h-16 rounded-lg ${iconBg} border flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
                       <Icon className={`w-8 h-8 ${iconColor}`} />
@@ -189,7 +195,7 @@ export default function ProductShowcase() {
                     </div>
                   </div>
 
-                  {/* Product Image — wrapped in glowing border */}
+                  {/* Product image */}
                   <div className={`relative rounded-lg overflow-hidden border ${isLime ? 'border-lime-400/30' : 'border-primary/30'} p-1`}
                     style={{ boxShadow: isLime ? '0 0 20px rgba(163,230,53,0.12), inset 0 0 20px rgba(163,230,53,0.04)' : '0 0 20px rgba(255,195,0,0.12), inset 0 0 20px rgba(255,195,0,0.04)' }}
                   >
@@ -199,18 +205,15 @@ export default function ProductShowcase() {
                       className="w-full h-auto rounded-md"
                       data-testid={`img-product-${index}`}
                     />
-                    {/* Subtle scan line overlay */}
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30 pointer-events-none rounded-md" />
                   </div>
 
-                  {/* BOT FEATURES label — futuristic tab style */}
+                  {/* BOT FEATURES label */}
                   <div className="flex items-center gap-3">
                     <div className={`h-px flex-1 ${isLime ? 'bg-lime-400/30' : 'bg-primary/30'}`} />
                     <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-sm border ${isLime ? 'border-lime-400/50 bg-lime-400/10' : 'border-primary/50 bg-primary/10'}`}>
                       <Zap className={`w-3.5 h-3.5 ${accentColor}`} />
-                      <span className={`font-heading text-xs font-bold ${accentColor} tracking-[0.25em] uppercase`}>
-                        BOT FEATURES
-                      </span>
+                      <span className={`font-heading text-xs font-bold ${accentColor} tracking-[0.25em] uppercase`}>BOT FEATURES</span>
                       <Zap className={`w-3.5 h-3.5 ${accentColor}`} />
                     </div>
                     <div className={`h-px flex-1 ${isLime ? 'bg-lime-400/30' : 'bg-primary/30'}`} />
@@ -230,13 +233,67 @@ export default function ProductShowcase() {
 
                   {/* Pricing & CTA */}
                   <div className={`pt-5 border-t ${isLime ? 'border-lime-400/20' : 'border-primary/20'}`}>
-                    {/* Special banner */}
-                    <div className={`mb-5 p-3 rounded-sm border ${isLime ? 'border-lime-400/20 bg-lime-400/5' : 'border-primary/20 bg-primary/5'} flex items-center justify-center gap-2`}>
+
+                    {/* CURRENT SPECIAL banner */}
+                    <div className={`mb-4 p-3 rounded-sm border ${isLime ? 'border-lime-400/20 bg-lime-400/5' : 'border-primary/20 bg-primary/5'} flex items-center justify-center gap-2`}>
                       <Tag className={`w-4 h-4 ${accentColor}`} />
                       <span className={`text-sm font-semibold ${accentColor} uppercase tracking-widest`}>
                         CURRENT SPECIAL BELOW
                       </span>
                     </div>
+
+                    {/* Countdown boxes */}
+                    {!discountExpired && (
+                      <div className="mb-4">
+                        <p className="text-center text-xs text-muted-foreground mb-2 uppercase tracking-widest">
+                          Discount ends in
+                        </p>
+                        <div className="flex items-center justify-center gap-2">
+                          <TimeBox value={timeLeft.days} label="Days" isLime={isLime} />
+                          <span className={`text-lg font-bold ${accentColor} pb-3`}>:</span>
+                          <TimeBox value={timeLeft.hours} label="Hrs" isLime={isLime} />
+                          <span className={`text-lg font-bold ${accentColor} pb-3`}>:</span>
+                          <TimeBox value={timeLeft.minutes} label="Mins" isLime={isLime} />
+                          <span className={`text-lg font-bold ${accentColor} pb-3`}>:</span>
+                          <TimeBox value={timeLeft.seconds} label="Secs" isLime={isLime} />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Discount code input */}
+                    {!discountExpired && (
+                      <div className={`mb-4 p-3 rounded-md border ${isLime ? 'border-lime-400/20 bg-lime-400/5' : 'border-primary/20 bg-primary/5'}`}>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Ticket className={`w-4 h-4 ${accentColor}`} />
+                          <span className={`text-xs font-semibold ${accentColor} uppercase tracking-wider`}>
+                            Have a discount code?
+                          </span>
+                        </div>
+                        <div className="flex gap-2">
+                          <Input
+                            placeholder="Enter code here..."
+                            value={promoCodes[index]}
+                            onChange={(e) => handlePromoCodeChange(index, e.target.value)}
+                            className={`flex-1 bg-black/40 border-${isLime ? 'lime-400' : 'primary'}/30 text-white placeholder:text-gray-600 text-sm h-9`}
+                            data-testid={`input-promo-${index}`}
+                            onKeyDown={(e) => e.key === 'Enter' && handleApplyPromo(index)}
+                          />
+                          <Button
+                            size="sm"
+                            className={`${isLime ? 'bg-lime-500 hover:bg-lime-400 text-black' : 'bg-primary hover:bg-primary/90 text-black'} font-bold h-9 px-3 text-xs`}
+                            onClick={() => handleApplyPromo(index)}
+                            data-testid={`button-apply-promo-${index}`}
+                          >
+                            Apply
+                          </Button>
+                        </div>
+                        {promoApplied && (
+                          <p className={`text-xs ${accentColor} mt-1.5 font-semibold`}>
+                            ✓ Discount unlocked! Save {product.savings}
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     {/* Price rows */}
                     <div className="space-y-2 mb-4">
@@ -251,7 +308,14 @@ export default function ProductShowcase() {
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-[#bfbfbf] text-sm">LOCAL PRICE :</span>
-                        <span className={`font-display text-2xl font-bold ${accentColor}`}>{product.price}</span>
+                        {promoApplied ? (
+                          <div className="flex items-center gap-2">
+                            <span className="text-[#bfbfbf] line-through text-sm">{product.price}</span>
+                            <span className={`font-display text-2xl font-bold ${accentColor}`}>{product.discountedPrice}</span>
+                          </div>
+                        ) : (
+                          <span className={`font-display text-2xl font-bold ${accentColor}`}>{product.price}</span>
+                        )}
                       </div>
                     </div>
 
