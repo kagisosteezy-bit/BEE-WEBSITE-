@@ -32,11 +32,12 @@ export default function ProductShowcase() {
       title: "PC Bot",
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "1500 ZAR",
-      discountedPrice: "1200 ZAR",
-      originalPrice: "$82 USD",
-      discountPrice: "1200 ZAR",
-      savings: "300 ZAR",
+      price: "2000 ZAR",
+      discountedPrice: "1500 ZAR",
+      originalPrice: "$165 USD",
+      discountedUSD: "$100 USD",
+      discountPrice: "1500 ZAR",
+      savings: "500 ZAR",
       period: "ONCE-OFF",
       borderColor: "yellow",
       image: pcBotImage,
@@ -55,11 +56,12 @@ export default function ProductShowcase() {
       title: "MOBILE VPS BOT",
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "1500 ZAR",
-      discountedPrice: "1200 ZAR",
-      originalPrice: "$82 USD",
-      discountPrice: "1200 ZAR",
-      savings: "300 ZAR",
+      price: "2000 ZAR",
+      discountedPrice: "1500 ZAR",
+      originalPrice: "$165 USD",
+      discountedUSD: "$100 USD",
+      discountPrice: "1500 ZAR",
+      savings: "500 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
       image: mobileVpsBotImage,
@@ -302,10 +304,19 @@ export default function ProductShowcase() {
                           ONCE-OFF PAYMENT · NO EXTRA HIDDEN FEES
                         </p>
                       )}
+                      {/* International / USD price */}
                       <div className="flex items-center justify-between">
                         <span className="text-[#bfbfbf] text-sm">{product.priceLabel}</span>
-                        <span className="font-bold text-[#bfbfbf] line-through text-sm">{product.originalPrice}</span>
+                        {promoApplied ? (
+                          <div className="flex items-center gap-2">
+                            <span className="text-[#bfbfbf] line-through text-sm">{product.originalPrice}</span>
+                            <span className={`font-bold text-sm ${accentColor}`}>{product.discountedUSD}</span>
+                          </div>
+                        ) : (
+                          <span className="font-bold text-[#bfbfbf] text-sm">{product.originalPrice}</span>
+                        )}
                       </div>
+                      {/* Local ZAR price */}
                       <div className="flex items-center justify-between">
                         <span className="text-[#bfbfbf] text-sm">LOCAL PRICE :</span>
                         {promoApplied ? (
