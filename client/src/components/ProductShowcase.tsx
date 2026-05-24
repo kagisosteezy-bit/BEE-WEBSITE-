@@ -32,11 +32,11 @@ export default function ProductShowcase() {
       title: "PC Bot",
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "2000 ZAR",
-      discountedPrice: "1500 ZAR",
-      originalPrice: "$165 USD",
-      discountPrice: "1500 ZAR",
-      savings: "500 ZAR",
+      price: "1500 ZAR",
+      discountedPrice: "1200 ZAR",
+      originalPrice: "$82 USD",
+      discountPrice: "1200 ZAR",
+      savings: "300 ZAR",
       period: "ONCE-OFF",
       borderColor: "yellow",
       image: pcBotImage,
@@ -55,10 +55,10 @@ export default function ProductShowcase() {
       title: "MOBILE VPS BOT",
       subtitle: "",
       priceLabel: "INTERNATIONAL PRICE:",
-      price: "2005 ZAR",
-      discountedPrice: "1705 ZAR",
-      originalPrice: "$166 USD",
-      discountPrice: "1705 ZAR",
+      price: "1500 ZAR",
+      discountedPrice: "1200 ZAR",
+      originalPrice: "$82 USD",
+      discountPrice: "1200 ZAR",
       savings: "300 ZAR",
       period: "ONCE-OFF",
       borderColor: "lime",
@@ -79,8 +79,8 @@ export default function ProductShowcase() {
     }
   ];
 
-  // Discount ends: 2026/05/01 at 23:00 SAST (UTC+2)
-  const DISCOUNT_END = new Date('2026-05-01T23:00:00+02:00');
+  // Discount ends: 2026/05/31 at 23:00 SAST (UTC+2)
+  const DISCOUNT_END = new Date('2026-05-31T23:00:00+02:00');
 
   const calculateTimeLeft = () => {
     const now = new Date();
