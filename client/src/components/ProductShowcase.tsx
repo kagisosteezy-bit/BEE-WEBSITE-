@@ -81,8 +81,8 @@ export default function ProductShowcase() {
     }
   ];
 
-  // Discount ends: 2026/05/24 at 23:30 SAST (UTC+2)
-  const DISCOUNT_END = new Date('2026-05-24T23:30:00+02:00');
+  // Discount ends: 2026/06/01 at 23:30 SAST (UTC+2)
+  const DISCOUNT_END = new Date('2026-06-01T23:30:00+02:00');
 
   const calculateTimeLeft = () => {
     const now = new Date();
