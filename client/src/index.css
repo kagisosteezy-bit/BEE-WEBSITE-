@@ -438,6 +438,24 @@
   }
 }
 
+@keyframes dance {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  10%  { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+  20%  { transform: translateY(0) rotate(2deg) scale(1); }
+  30%  { transform: translateY(-6px) rotate(-1deg) scale(1.03); }
+  40%  { transform: translateY(0) rotate(1.5deg) scale(1); }
+  50%  { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+  60%  { transform: translateY(0) rotate(2deg) scale(1); }
+  70%  { transform: translateY(-5px) rotate(-1deg) scale(1.02); }
+  80%  { transform: translateY(0) rotate(1deg) scale(1); }
+  90%  { transform: translateY(-3px) rotate(-1.5deg) scale(1.01); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+.animate-dance {
+  animation: dance 1.4s ease-in-out infinite;
+}
+
 .animate-scan {
   animation: scan 3s linear infinite;
 }

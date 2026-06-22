@@ -237,7 +237,7 @@ export default function ProductShowcase() {
                   <div className={`pt-5 border-t ${isLime ? 'border-lime-400/20' : 'border-primary/20'}`}>
 
                     {/* CURRENT SPECIAL banner */}
-                    <div className={`mb-4 p-3 rounded-sm border ${isLime ? 'border-lime-400/20 bg-lime-400/5' : 'border-primary/20 bg-primary/5'} flex items-center justify-center gap-2`}>
+                    <div className={`mb-4 p-3 rounded-sm border ${isLime ? 'border-lime-400/20 bg-lime-400/5' : 'border-primary/20 bg-primary/5'} flex items-center justify-center gap-2 animate-dance`}>
                       <Tag className={`w-4 h-4 ${accentColor}`} />
                       <span className={`text-sm font-semibold ${accentColor} uppercase tracking-widest`}>
                         CURRENT SPECIAL BELOW
